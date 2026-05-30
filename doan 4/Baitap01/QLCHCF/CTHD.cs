@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -29,13 +29,12 @@ namespace QLCHCF
             sqlcon = new SqlConnection(strcon);
             sqlcon.Open();
             cmd = sqlcon.CreateCommand();
-            cmd.CommandText = "select ct.MaSanPham as MaSP, sp.TenSanPham as TenSP, ct.SoLuong, ct.ThanhTien as DonGia from ChiTietHoaDonBan ct join SanPham sp on ct.MaSanPham = sp.MaSanPham where ct.MaHoaDonBan = '" + mahd + "'";
+            cmd.CommandText = "select ct.MaSanPham as [Mã SP], sp.TenSanPham as [Tên sản phẩm], ct.SoLuong as [Số lượng], ct.DonGia as [Đơn giá], ct.ThanhTien as [Thành tiền] from ChiTietHoaDonBan ct join SanPham sp on ct.MaSanPham = sp.MaSanPham where ct.MaHoaDonBan = '" + mahd + "'";
             adapter.SelectCommand = cmd;
             table.Clear();
             adapter.Fill(table);
             dataGridView1.DataSource = table;
             sqlcon.Close();
-            
         }
 
         private void btnquaylai_Click(object sender, EventArgs e)

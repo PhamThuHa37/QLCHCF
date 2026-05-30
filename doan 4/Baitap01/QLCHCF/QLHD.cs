@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -19,15 +19,6 @@ namespace QLCHCF
         SqlDataAdapter adapter = new SqlDataAdapter();
         DataTable table = new DataTable();
 
-        // Custom status tracking controls
-        private GroupBox grpStatus;
-        private Label lblSelected;
-        private Label lblStatus;
-        private Button btnBrewing;
-        private Button btnComplete;
-        private Button btnCancel;
-        private Button btnRefund;
-
         public QLHD()
         {
             InitializeComponent();
@@ -37,19 +28,18 @@ namespace QLCHCF
 
         private void StyleForm()
         {
-            // Thiết lập kích thước lớn hơn để có chỗ cho thanh trạng thái
-            this.Size = new Size(1010, 500);
+            // Màu sắc thương hiệu Nâu - Be
             this.BackColor = Color.FromArgb(245, 240, 235);
             this.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, ((byte)(0)));
 
             label1.ForeColor = Color.FromArgb(90, 65, 50);
             label1.Font = new Font("Segoe UI", 20F, FontStyle.Bold, GraphicsUnit.Point, ((byte)(0)));
-            label1.Text = "QUẢN LÝ ĐƠN HÀNG & HÓA ĐƠN";
-            label1.Location = new Point(16, 15);
-            label1.Size = new Size(960, 45);
+            label1.Text = "QUẢN LÝ HÓA ĐƠN";
+            label1.Location = new Point(16, 10);
+            label1.Size = new Size(960, 40);
             label1.TextAlign = ContentAlignment.MiddleCenter;
 
-            // Form buttons
+            // Thiết lập phong cách thiết kế chuyên nghiệp cho toàn bộ controls
             foreach (Control ctrl in this.Controls)
             {
                 if (ctrl is Button btn)
@@ -58,8 +48,12 @@ namespace QLCHCF
                     btn.FlatAppearance.BorderSize = 0;
                     if (btn == btnquaylai)
                         btn.BackColor = Color.FromArgb(180, 75, 75);
+                    else if (btn == btnLuu)
+                        btn.BackColor = Color.FromArgb(90, 135, 100); // Sage Green
+                    else if (btn == btnSua)
+                        btn.BackColor = Color.FromArgb(185, 135, 95); // Amber Wood
                     else
-                        btn.BackColor = Color.FromArgb(120, 90, 70);
+                        btn.BackColor = Color.FromArgb(120, 90, 70); // Rich Espresso
                     btn.ForeColor = Color.White;
                     btn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
                     btn.Cursor = Cursors.Hand;
@@ -70,11 +64,20 @@ namespace QLCHCF
                     txt.BorderStyle = BorderStyle.FixedSingle;
                     txt.ForeColor = Color.FromArgb(60, 45, 35);
                 }
+                else if (ctrl is ComboBox cbo)
+                {
+                    cbo.BackColor = Color.FromArgb(248, 246, 244);
+                    cbo.ForeColor = Color.FromArgb(60, 45, 35);
+                    cbo.FlatStyle = FlatStyle.Flat;
+                }
+                else if (ctrl is Label lbl && lbl != label1)
+                {
+                    lbl.ForeColor = Color.FromArgb(100, 75, 60);
+                    lbl.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+                }
             }
 
-            // Reposition controls
-            dataGridView2.Location = new Point(16, 120);
-            dataGridView2.Size = new Size(680, 280);
+            // Thiết lập Grid
             dataGridView2.BackgroundColor = Color.White;
             dataGridView2.BorderStyle = BorderStyle.None;
             dataGridView2.RowHeadersVisible = false;
@@ -94,34 +97,17 @@ namespace QLCHCF
 
             dataGridView2.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 246, 244);
 
-            // Programmatically inject status GroupBox
-            grpStatus = new GroupBox();
-            grpStatus.Text = "Cập nhật Trạng thái Đơn";
-            grpStatus.Location = new Point(710, 115);
-            grpStatus.Size = new Size(260, 285);
+            // Style cho grpStatus và các con của nó
             grpStatus.BackColor = Color.White;
             grpStatus.ForeColor = Color.FromArgb(90, 65, 50);
-            grpStatus.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
 
-            lblSelected = new Label();
-            lblSelected.Text = "Đơn chọn: Chưa chọn";
-            lblSelected.Location = new Point(15, 30);
-            lblSelected.Size = new Size(230, 20);
             lblSelected.ForeColor = Color.FromArgb(90, 65, 50);
-            lblSelected.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-
-            lblStatus = new Label();
-            lblStatus.Text = "Trạng thái: N/A";
-            lblStatus.Location = new Point(15, 55);
-            lblStatus.Size = new Size(230, 20);
             lblStatus.ForeColor = Color.FromArgb(120, 90, 70);
-            lblStatus.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
 
-            // Setup buttons
-            btnBrewing = CreateCustomButton("Bắt đầu Pha Chế", Color.FromArgb(140, 110, 90), 85);
-            btnComplete = CreateCustomButton("Hoàn thành Món", Color.FromArgb(90, 120, 90), 125);
-            btnCancel = CreateCustomButton("Hủy đơn hàng", Color.FromArgb(180, 100, 100), 165);
-            btnRefund = CreateCustomButton("Hoàn trả / Hoàn tiền", Color.FromArgb(160, 120, 80), 205);
+            StyleStatusButton(btnBrewing, Color.FromArgb(140, 110, 90));
+            StyleStatusButton(btnComplete, Color.FromArgb(90, 120, 90));
+            StyleStatusButton(btnCancel, Color.FromArgb(180, 100, 100));
+            StyleStatusButton(btnRefund, Color.FromArgb(160, 120, 80));
 
             btnBrewing.Click += (s, e) => UpdateStatus("Đang pha chế");
             btnComplete.Click += (s, e) => UpdateStatus("Đã hoàn thành");
@@ -139,20 +125,13 @@ namespace QLCHCF
                 }
             };
 
-            grpStatus.Controls.Add(lblSelected);
-            grpStatus.Controls.Add(lblStatus);
-            grpStatus.Controls.Add(btnBrewing);
-            grpStatus.Controls.Add(btnComplete);
-            grpStatus.Controls.Add(btnCancel);
-            grpStatus.Controls.Add(btnRefund);
-
-            this.Controls.Add(grpStatus);
-
-            // Role perms inside QLHD
+            // Phân quyền trong QLHD
             if (Login.pq == 2) // Pha chế chỉ cần pha chế, hoàn thành, hủy
             {
                 btnRefund.Visible = false;
-                btnlhd.Visible = false; // Ẩn nút tạo mới hóa đơn
+                btnlhd.Visible = false; 
+                btnSua.Visible = false;
+                btnLuu.Visible = false;
             }
             else if (Login.pq == 4) // Kho không dùng
             {
@@ -160,19 +139,13 @@ namespace QLCHCF
             }
         }
 
-        private Button CreateCustomButton(string text, Color bg, int y)
+        private void StyleStatusButton(Button btn, Color bg)
         {
-            Button btn = new Button();
-            btn.Text = text;
-            btn.Location = new Point(15, y);
-            btn.Size = new Size(230, 32);
             btn.FlatStyle = FlatStyle.Flat;
             btn.FlatAppearance.BorderSize = 0;
             btn.BackColor = bg;
             btn.ForeColor = Color.White;
-            btn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btn.Cursor = Cursors.Hand;
-            return btn;
         }
 
         private void UpdateStatus(string trangThai)
@@ -206,13 +179,31 @@ namespace QLCHCF
             }
         }
 
+        private void DisableFields()
+        {
+            txtMaHD.Enabled = false;
+            txtNgayLap.Enabled = false;
+            cboNhanVien.Enabled = false;
+            cboKhachHang.Enabled = false;
+            cboBan.Enabled = false;
+            txtTongTien.Enabled = false;
+        }
+
+        private void EnableFields()
+        {
+            txtNgayLap.Enabled = true;
+            cboNhanVien.Enabled = true;
+            cboKhachHang.Enabled = true;
+            cboBan.Enabled = true;
+        }
+
         private void LoadData()
         {
             try
             {
                 using (SqlConnection conn = new SqlConnection(strcon))
                 {
-                    string sql = "select MaHoaDonBan as MaHD, MaKhachHang as MaKH, NgayLap, TongTienBan as ThanhTien, TrangThai from HoaDonBan";
+                    string sql = "select MaHoaDonBan as MaHD, MaKhachHang as MaKH, NgayLap, TongTienBan as ThanhTien, TrangThai, MaNhanVien, MaBan from HoaDonBan";
                     using (SqlDataAdapter adapt = new SqlDataAdapter(sql, conn))
                     {
                         DataTable dt = new DataTable();
@@ -220,6 +211,16 @@ namespace QLCHCF
                         dataGridView2.DataSource = dt;
                     }
                 }
+
+                // Hide internal FK columns from grid to look clean
+                if (dataGridView2.Columns.Contains("MaNhanVien")) dataGridView2.Columns["MaNhanVien"].Visible = false;
+                if (dataGridView2.Columns.Contains("MaBan")) dataGridView2.Columns["MaBan"].Visible = false;
+
+                if (dataGridView2.Columns.Contains("MaHD")) dataGridView2.Columns["MaHD"].HeaderText = "Mã Hóa Đơn";
+                if (dataGridView2.Columns.Contains("MaKH")) dataGridView2.Columns["MaKH"].HeaderText = "Mã Khách Hàng";
+                if (dataGridView2.Columns.Contains("NgayLap")) dataGridView2.Columns["NgayLap"].HeaderText = "Ngày Lập";
+                if (dataGridView2.Columns.Contains("ThanhTien")) dataGridView2.Columns["ThanhTien"].HeaderText = "Tổng Tiền";
+                if (dataGridView2.Columns.Contains("TrangThai")) dataGridView2.Columns["TrangThai"].HeaderText = "Trạng Thái";
             }
             catch (Exception ex)
             {
@@ -269,7 +270,8 @@ namespace QLCHCF
                 }
                 LoadData();
                 LapHD lhd = new LapHD();
-                lhd.Show();
+                lhd.ShowDialog();
+                LoadData();
             }
             catch (Exception ex)
             {
@@ -312,6 +314,21 @@ namespace QLCHCF
                 
                 string trangThai = dataGridView2.CurrentRow.Cells["TrangThai"].Value?.ToString() ?? "N/A";
                 lblStatus.Text = "Trạng thái: " + trangThai;
+
+                // Điền dữ liệu vào các ô nhập ở trên
+                txtMaHD.Text = laymahd;
+                txtNgayLap.Text = dataGridView2.CurrentRow.Cells["NgayLap"].Value?.ToString() ?? "";
+                txtTongTien.Text = dataGridView2.CurrentRow.Cells["ThanhTien"].Value?.ToString() ?? "";
+                
+                string maKH = dataGridView2.CurrentRow.Cells["MaKH"].Value?.ToString() ?? "";
+                string maNV = dataGridView2.CurrentRow.Cells["MaNhanVien"].Value?.ToString() ?? "";
+                string maBan = dataGridView2.CurrentRow.Cells["MaBan"].Value?.ToString() ?? "";
+
+                cboKhachHang.SelectedValue = maKH;
+                cboNhanVien.SelectedValue = maNV;
+                cboBan.SelectedValue = maBan;
+
+                DisableFields();
             }
         }
 
@@ -321,7 +338,7 @@ namespace QLCHCF
             {
                 using (SqlConnection conn = new SqlConnection(strcon))
                 {
-                    string sql = "select MaHoaDonBan as MaHD, MaKhachHang as MaKH, NgayLap, TongTienBan as ThanhTien, TrangThai from HoaDonBan where MaHoaDonBan=@tim or MaKhachHang=@tim";
+                    string sql = "select MaHoaDonBan as MaHD, MaKhachHang as MaKH, NgayLap, TongTienBan as ThanhTien, TrangThai, MaNhanVien, MaBan from HoaDonBan where MaHoaDonBan=@tim or MaKhachHang=@tim";
                     using (SqlCommand command = new SqlCommand(sql, conn))
                     {
                         command.Parameters.AddWithValue("@tim", txttim.Text.Trim());
@@ -333,6 +350,9 @@ namespace QLCHCF
                         }
                     }
                 }
+
+                if (dataGridView2.Columns.Contains("MaNhanVien")) dataGridView2.Columns["MaNhanVien"].Visible = false;
+                if (dataGridView2.Columns.Contains("MaBan")) dataGridView2.Columns["MaBan"].Visible = false;
             }
             catch (Exception ex)
             {
@@ -342,7 +362,85 @@ namespace QLCHCF
 
         private void QLHD_Load(object sender, EventArgs e)
         {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(strcon))
+                {
+                    conn.Open();
+                    // Load NhanVien
+                    SqlDataAdapter daNV = new SqlDataAdapter("select MaNhanVien, TenNhanVien from NhanVien", conn);
+                    DataTable dtNV = new DataTable();
+                    daNV.Fill(dtNV);
+                    cboNhanVien.DataSource = dtNV;
+                    cboNhanVien.DisplayMember = "TenNhanVien";
+                    cboNhanVien.ValueMember = "MaNhanVien";
 
+                    // Load KhachHang
+                    SqlDataAdapter daKH = new SqlDataAdapter("select MaKhachHang, TenKhachHang from KhachHang", conn);
+                    DataTable dtKH = new DataTable();
+                    daKH.Fill(dtKH);
+                    cboKhachHang.DataSource = dtKH;
+                    cboKhachHang.DisplayMember = "TenKhachHang";
+                    cboKhachHang.ValueMember = "MaKhachHang";
+
+                    // Load Ban
+                    SqlDataAdapter daBan = new SqlDataAdapter("select MaBan from Ban", conn);
+                    DataTable dtBan = new DataTable();
+                    daBan.Fill(dtBan);
+                    cboBan.DataSource = dtBan;
+                    cboBan.DisplayMember = "MaBan";
+                    cboBan.ValueMember = "MaBan";
+                }
+                DisableFields();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi tải danh mục: " + ex.Message);
+            }
+        }
+
+        private void btnSua_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(txtMaHD.Text))
+            {
+                MessageBox.Show("Vui lòng chọn một hóa đơn từ danh sách để sửa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            EnableFields();
+        }
+
+        private void btnLuu_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(txtMaHD.Text))
+            {
+                MessageBox.Show("Vui lòng chọn một hóa đơn cần lưu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(strcon))
+                {
+                    conn.Open();
+                    string sql = "UPDATE HoaDonBan SET NgayLap = @ngay, MaNhanVien = @manv, MaKhachHang = @makh, MaBan = @maban WHERE MaHoaDonBan = @mahd";
+                    using (SqlCommand command = new SqlCommand(sql, conn))
+                    {
+                        command.Parameters.AddWithValue("@ngay", txtNgayLap.Text.Trim());
+                        command.Parameters.AddWithValue("@manv", cboNhanVien.SelectedValue?.ToString() ?? "NV01");
+                        command.Parameters.AddWithValue("@makh", cboKhachHang.SelectedValue?.ToString() ?? "KH01");
+                        command.Parameters.AddWithValue("@maban", cboBan.SelectedValue?.ToString() ?? "B01");
+                        command.Parameters.AddWithValue("@mahd", txtMaHD.Text.Trim());
+                        command.ExecuteNonQuery();
+                    }
+                }
+                MessageBox.Show("Lưu thông tin hóa đơn thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                DisableFields();
+                LoadData();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi lưu hóa đơn: " + ex.Message, "Lỗi SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

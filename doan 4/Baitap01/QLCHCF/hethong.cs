@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -39,6 +39,7 @@ namespace QLCHCF
                 itemQLTK.Visible = false;
                 itemQLNS.Visible = false;
                 itemQLMH.Visible = false;
+                itemQLCT.Visible = false;
                 quảnLýNhậpHàngToolStripMenuItem.Visible = false;
                 itemthongke.Visible = false;
                 quảnLýKhuyếnMạiToolStripMenuItem.Visible = false;
@@ -49,6 +50,7 @@ namespace QLCHCF
                 itemQLTK.Visible = false;
                 itemQLNS.Visible = false;
                 itemQLMH.Visible = false;
+                itemQLCT.Visible = false;
                 itemthongke.Visible = false;
                 quảnLýBànToolStripMenuItem.Visible = false;
                 quảnLýKhuyếnMạiToolStripMenuItem.Visible = false;
@@ -159,6 +161,13 @@ namespace QLCHCF
         {
             QuanLyKhuyenMai qlkm = new QuanLyKhuyenMai();
             qlkm.Show();
+            this.Hide();
+        }
+
+        private void itemQLCT_Click(object sender, EventArgs e)
+        {
+            QLCongThuc ct = new QLCongThuc();
+            ct.Show();
             this.Hide();
         }
     }

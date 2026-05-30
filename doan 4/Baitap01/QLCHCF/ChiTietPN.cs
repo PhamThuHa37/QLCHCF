@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Data.SqlClient;
+
 namespace QLCHCF
 {
     public partial class ChiTietPN : Form
@@ -18,7 +19,8 @@ namespace QLCHCF
         SqlDataAdapter adapter = new SqlDataAdapter();
         DataTable table = new DataTable();
         string mapn = QLPhieuNhap.mapn;
-        //string setvt;
+        QLPhieuNhap ownerForm = null;
+
         void loaddata()
         {
             sqlcon = new SqlConnection(strcon);
@@ -29,11 +31,29 @@ namespace QLCHCF
             table.Clear();
             adapter.Fill(table);
             dataGridView1.DataSource = table;
+
+            if (dataGridView1.Columns.Contains("MaSP"))
+                dataGridView1.Columns["MaSP"].Visible = false;
+            if (dataGridView1.Columns.Contains("MaNCC"))
+                dataGridView1.Columns["MaNCC"].Visible = false;
+
+            if (dataGridView1.Columns.Contains("TenSP"))
+                dataGridView1.Columns["TenSP"].HeaderText = "Sản Phẩm";
+            if (dataGridView1.Columns.Contains("TenNCC"))
+                dataGridView1.Columns["TenNCC"].HeaderText = "Nhà Cung Cấp";
+            if (dataGridView1.Columns.Contains("SoLuong"))
+                dataGridView1.Columns["SoLuong"].HeaderText = "Số Lượng";
+            if (dataGridView1.Columns.Contains("DonGia"))
+                dataGridView1.Columns["DonGia"].HeaderText = "Đơn Giá";
+
             sqlcon.Close();
             tt = 0;
             for (int i = 0; i < dataGridView1.RowCount; i++)
             {
-                tt = tt + Convert.ToDouble(dataGridView1.Rows[i].Cells[5].Value);
+                if (dataGridView1.Rows[i].Cells["DonGia"].Value != null)
+                {
+                    tt = tt + Convert.ToDouble(dataGridView1.Rows[i].Cells["DonGia"].Value);
+                }
             }
         }
         double tt;
@@ -42,7 +62,7 @@ namespace QLCHCF
         {
             try
             {
-                DBConnect.updateData(" update HoaDonNhap set TongTienNhap=" + tt + " where MaHoaDonNhap='" + mpn.Text + "'");
+                DBConnect.updateData("update HoaDonNhap set TongTienNhap=" + tt + " where MaHoaDonNhap='" + mpn.Text + "'");
                 loaddata();
             }
             catch (Exception ex)
@@ -50,13 +70,16 @@ namespace QLCHCF
                 MessageBox.Show(ex.Message);
             }
         }
-        public ChiTietPN()
+
+        public ChiTietPN(QLPhieuNhap owner = null)
         {
             InitializeComponent();
+            this.ownerForm = owner;
             loaddata();
             mpn.Text = mapn;
             mpn.Enabled = false;
         }
+
         double tinh()
         {
             SqlCommand cmd;
@@ -72,15 +95,23 @@ namespace QLCHCF
             double t = Convert.ToDouble(table.Rows[0][0]);
             return t;
         }
+
         private void button1_Click(object sender, EventArgs e)
         {
             try
             {
+                if (string.IsNullOrEmpty(sl.Text))
+                {
+                    MessageBox.Show("Vui lòng nhập Số Lượng!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
                 double t = tinh();
                 DBConnect.updateData("insert into ChiTietHoaDonNhap (MaHoaDonNhap, MaNguyenLieu, SoLuong, DonGia, ThanhTien) values('" + mpn.Text + "','" + msp.SelectedValue.ToString() + "', " + sl.Text + ", (select GiaNhap from NguyenLieu where MaNguyenLieu='" + msp.SelectedValue.ToString() + "'), " + t + ")");
                 loaddata();
                 uptt();
                 dg.Text = t.ToString();
+                MessageBox.Show("Thêm chi tiết thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (ownerForm != null) ownerForm.loaddata();
             }
             catch (Exception ex)
             {
@@ -97,11 +128,18 @@ namespace QLCHCF
         {
             try
             {
+                if (string.IsNullOrEmpty(sl.Text))
+                {
+                    MessageBox.Show("Vui lòng nhập Số Lượng!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
                 double t = tinh();
-                DBConnect.updateData(" update ChiTietHoaDonNhap set SoLuong=" + sl.Text + ", DonGia=(select GiaNhap from NguyenLieu where MaNguyenLieu='" + msp.SelectedValue.ToString() + "'), ThanhTien=" + t + " where MaHoaDonNhap='" + mpn.Text + "' and MaNguyenLieu='" + msp.SelectedValue.ToString() + "'");
+                DBConnect.updateData("update ChiTietHoaDonNhap set SoLuong=" + sl.Text + ", DonGia=(select GiaNhap from NguyenLieu where MaNguyenLieu='" + msp.SelectedValue.ToString() + "'), ThanhTien=" + t + " where MaHoaDonNhap='" + mpn.Text + "' and MaNguyenLieu='" + msp.SelectedValue.ToString() + "'");
                 loaddata();
                 uptt();
                 dg.Text = t.ToString();
+                MessageBox.Show("Sửa chi tiết thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (ownerForm != null) ownerForm.loaddata();
             }
             catch (Exception ex)
             {
@@ -111,39 +149,58 @@ namespace QLCHCF
 
         private void dataGridView1_Click(object sender, EventArgs e)
         {
-            msp.Text = dataGridView1.CurrentRow.Cells[1].Value.ToString();
+            if (dataGridView1.CurrentRow == null) return;
+            msp.SelectedValue = dataGridView1.CurrentRow.Cells["MaSP"].Value.ToString();
             msp.Enabled = false;
-            mncc.Text = dataGridView1.CurrentRow.Cells[3].Value.ToString();
-            sl.Text = dataGridView1.CurrentRow.Cells[4].Value.ToString();
-            dg.Text = dataGridView1.CurrentRow.Cells[5].Value.ToString();
+            mncc.SelectedValue = dataGridView1.CurrentRow.Cells["MaNCC"].Value.ToString();
+            sl.Text = dataGridView1.CurrentRow.Cells["SoLuong"].Value.ToString();
+            dg.Text = dataGridView1.CurrentRow.Cells["DonGia"].Value.ToString();
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
             try
             {
-                DBConnect.updateData("delete from ChiTietHoaDonNhap where MaHoaDonNhap='" + mpn.Text + "' and MaNguyenLieu='" + msp.SelectedValue.ToString() + "'");
-                loaddata();
-                uptt();
-                rst();
+                var res = MessageBox.Show("Bạn có chắc chắn muốn xóa chi tiết phiếu nhập này?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (res == DialogResult.Yes)
+                {
+                    DBConnect.updateData("delete from ChiTietHoaDonNhap where MaHoaDonNhap='" + mpn.Text + "' and MaNguyenLieu='" + msp.SelectedValue.ToString() + "'");
+                    loaddata();
+                    uptt();
+                    rst();
+                    MessageBox.Show("Xóa chi tiết thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    if (ownerForm != null) ownerForm.loaddata();
+                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
         }
+
         void rst()
         {
-            msp.ResetText();
+            msp.SelectedIndex = -1;
             msp.Enabled = true;
             sl.ResetText();
-            mncc.ResetText();
+            mncc.SelectedIndex = -1;
             dg.ResetText();
         }
+
         private void button4_Click(object sender, EventArgs e)
         {
             rst();
             loaddata();
+        }
+
+        private void btnLuu_Click(object sender, EventArgs e)
+        {
+            uptt();
+            if (ownerForm != null)
+            {
+                ownerForm.loaddata();
+            }
+            MessageBox.Show("Đã lưu chi tiết phiếu nhập và cập nhật tổng tiền thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void button5_Click(object sender, EventArgs e)

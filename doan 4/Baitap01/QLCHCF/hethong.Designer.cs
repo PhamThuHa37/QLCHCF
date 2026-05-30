@@ -1,4 +1,4 @@
-﻿
+
 namespace QLCHCF
 {
     partial class hethong
@@ -37,6 +37,7 @@ namespace QLCHCF
             this.thoátToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.chứcNăngToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.itemQLTK = new System.Windows.Forms.ToolStripMenuItem();
+            this.itemQLCT = new System.Windows.Forms.ToolStripMenuItem();
             this.itemQLNS = new System.Windows.Forms.ToolStripMenuItem();
             this.itemNV = new System.Windows.Forms.ToolStripMenuItem();
             this.itemCV = new System.Windows.Forms.ToolStripMenuItem();
@@ -104,6 +105,7 @@ namespace QLCHCF
             this.itemQLTK,
             this.itemQLNS,
             this.itemQLMH,
+            this.itemQLCT,
             this.quảnLýHoáĐơnToolStripMenuItem,
             this.quảnLýNhậpHàngToolStripMenuItem,
             this.itemthongke,
@@ -152,6 +154,13 @@ namespace QLCHCF
             this.itemQLMH.Name = "itemQLMH";
             this.itemQLMH.Size = new System.Drawing.Size(224, 26);
             this.itemQLMH.Text = "quản lý mặt hàng";
+            // 
+            // itemQLCT
+            // 
+            this.itemQLCT.Name = "itemQLCT";
+            this.itemQLCT.Size = new System.Drawing.Size(224, 26);
+            this.itemQLCT.Text = "quản lý công thức";
+            this.itemQLCT.Click += new System.EventHandler(this.itemQLCT_Click);
             // 
             // itemSP
             // 
@@ -275,5 +284,6 @@ namespace QLCHCF
         private System.Windows.Forms.ToolStripMenuItem quảnLýBànToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem quảnLýKhuyếnMạiToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem quảnLýKháchHàngToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem itemQLCT;
     }
 }

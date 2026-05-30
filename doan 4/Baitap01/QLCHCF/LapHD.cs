@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -30,7 +30,7 @@ namespace QLCHCF
             sqlcon = new SqlConnection(strcon);
             sqlcon.Open();
             cmd = sqlcon.CreateCommand();
-            cmd.CommandText = "select ct.MaSanPham as MaSP, sp.TenSanPham as TenSP, ct.SoLuong, ct.ThanhTien as DonGia from ChiTietHoaDonBan ct join SanPham sp on ct.MaSanPham = sp.MaSanPham where ct.MaHoaDonBan = '" + mahd + "'";
+            cmd.CommandText = "select ct.MaSanPham as [Mã SP], sp.TenSanPham as [Tên sản phẩm], ct.SoLuong as [Số lượng], ct.DonGia as [Đơn giá], ct.ThanhTien as [Thành tiền] from ChiTietHoaDonBan ct join SanPham sp on ct.MaSanPham = sp.MaSanPham where ct.MaHoaDonBan = '" + mahd + "'";
             adapter.SelectCommand = cmd;
             table.Clear();
             adapter.Fill(table);
@@ -39,7 +39,7 @@ namespace QLCHCF
             double tt = 0;
             for (int i = 0; i < dataGridView1.RowCount; i++)
             {
-                tt = tt + Convert.ToDouble(dataGridView1.Rows[i].Cells[3].Value);
+                tt = tt + Convert.ToDouble(dataGridView1.Rows[i].Cells["Thành tiền"].Value);
             }
             txttt.Text = tt.ToString();
         }
@@ -57,10 +57,10 @@ namespace QLCHCF
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             int r = dataGridView1.CurrentCell.RowIndex;
-            cbmsp.Text = dataGridView1.Rows[r].Cells["TenSP"].Value.ToString();
+            cbmsp.Text = dataGridView1.Rows[r].Cells["Tên sản phẩm"].Value.ToString();
             cbmsp.Enabled = false;
-            txtsl.Text = dataGridView1.Rows[r].Cells["SoLuong"].Value.ToString();
-            txtdg.Text = dataGridView1.Rows[r].Cells["DonGia"].Value.ToString();
+            txtsl.Text = dataGridView1.Rows[r].Cells["Số lượng"].Value.ToString();
+            txtdg.Text = dataGridView1.Rows[r].Cells["Đơn giá"].Value.ToString();
         }
         string tensp;
         float gia;
@@ -101,10 +101,9 @@ namespace QLCHCF
             adapter.Fill(tb);
             sqlcon.Close();
             double tt = 0;
-            for (int i = 0; i < dataGridView1.RowCount; i++)
+            if (tb.Rows.Count > 0 && tb.Rows[0]["TongTien"] != DBNull.Value)
             {
-                tt = tt + Convert.ToDouble(dataGridView1.Rows[i].Cells[0].Value);
-
+                tt = Convert.ToDouble(tb.Rows[0]["TongTien"]);
             }
             txttt.Text = tt.ToString();
         }

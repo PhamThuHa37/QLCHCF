@@ -1,4 +1,4 @@
-﻿
+
 namespace QLCHCF
 {
     partial class QLSP
@@ -36,6 +36,7 @@ namespace QLCHCF
             this.button3 = new System.Windows.Forms.Button();
             this.button4 = new System.Windows.Forms.Button();
             this.button6 = new System.Windows.Forms.Button();
+            this.picProduct = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.txtmsp = new System.Windows.Forms.TextBox();
             this.txttsp = new System.Windows.Forms.TextBox();
@@ -55,6 +56,7 @@ namespace QLCHCF
             this.qLNCCBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.qLNCCTableAdapter = new QLCHCF.qlchcfDBDataSetTableAdapters.QLNCCTableAdapter();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picProduct)).BeginInit();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.qLLoaiSPBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.qlchcfDBDataSet)).BeginInit();
@@ -66,7 +68,7 @@ namespace QLCHCF
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Location = new System.Drawing.Point(12, 245);
             this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(558, 193);
+            this.dataGridView1.Size = new System.Drawing.Size(756, 193);
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.Click += new System.EventHandler(this.dataGridView1_Click);
             // 
@@ -112,7 +114,7 @@ namespace QLCHCF
             // 
             // button6
             // 
-            this.button6.Location = new System.Drawing.Point(470, 202);
+            this.button6.Location = new System.Drawing.Point(660, 202);
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(75, 23);
             this.button6.TabIndex = 6;
@@ -154,7 +156,7 @@ namespace QLCHCF
             // 
             this.txttk.Location = new System.Drawing.Point(264, 205);
             this.txttk.Name = "txttk";
-            this.txttk.Size = new System.Drawing.Size(193, 20);
+            this.txttk.Size = new System.Drawing.Size(383, 20);
             this.txttk.TabIndex = 13;
             // 
             // label2
@@ -208,7 +210,7 @@ namespace QLCHCF
             // 
             // btnthoat
             // 
-            this.btnthoat.Location = new System.Drawing.Point(495, 448);
+            this.btnthoat.Location = new System.Drawing.Point(685, 448);
             this.btnthoat.Name = "btnthoat";
             this.btnthoat.Size = new System.Drawing.Size(75, 23);
             this.btnthoat.TabIndex = 19;
@@ -265,7 +267,8 @@ namespace QLCHCF
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(606, 483);
+            this.ClientSize = new System.Drawing.Size(780, 483);
+            this.Controls.Add(this.picProduct);
             this.Controls.Add(this.txtmncc);
             this.Controls.Add(this.txtlsp);
             this.Controls.Add(this.btnthoat);
@@ -281,6 +284,16 @@ namespace QLCHCF
             this.Controls.Add(this.label1);
             this.Controls.Add(this.button6);
             this.Controls.Add(this.dataGridView1);
+            // 
+            // picProduct
+            // 
+            this.picProduct.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.picProduct.Location = new System.Drawing.Point(590, 54);
+            this.picProduct.Name = "picProduct";
+            this.picProduct.Size = new System.Drawing.Size(170, 150);
+            this.picProduct.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picProduct.TabIndex = 22;
+            this.picProduct.TabStop = false;
             this.Name = "QLSP";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "QLSP";
@@ -290,6 +303,7 @@ namespace QLCHCF
             ((System.ComponentModel.ISupportInitialize)(this.qLLoaiSPBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.qlchcfDBDataSet)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.qLNCCBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picProduct)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -321,5 +335,6 @@ namespace QLCHCF
         private System.Windows.Forms.ComboBox txtmncc;
         private System.Windows.Forms.BindingSource qLNCCBindingSource;
         private qlchcfDBDataSetTableAdapters.QLNCCTableAdapter qLNCCTableAdapter;
+        private System.Windows.Forms.PictureBox picProduct;
     }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -23,11 +23,15 @@ namespace QLCHCF
             sqlcon = new SqlConnection(strcon);
             sqlcon.Open();
             cmd = sqlcon.CreateCommand();
-            cmd.CommandText = "select MaSanPham AS MaSP, TenSanPham AS TenSP, MaLoaiSanPham AS MaLSP, MaCongThuc AS MaNCC, GiaBan AS Gia from SanPham";
+            cmd.CommandText = "select MaSanPham AS MaSP, TenSanPham AS TenSP, MaLoaiSanPham AS MaLSP, MaCongThuc AS MaNCC, GiaBan AS Gia, HinhAnh from SanPham";
             adapter.SelectCommand = cmd;
             table.Clear();
             adapter.Fill(table);
             dataGridView1.DataSource = table;
+            if (dataGridView1.Columns.Contains("HinhAnh"))
+            {
+                dataGridView1.Columns["HinhAnh"].Visible = false;
+            }
             sqlcon.Close();
         }
         public QLSP()
@@ -289,11 +293,15 @@ namespace QLCHCF
                 sqlcon = new SqlConnection(strcon);
                 sqlcon.Open();
                 cmd = sqlcon.CreateCommand();
-                cmd.CommandText = "select MaSanPham AS MaSP, TenSanPham AS TenSP, MaLoaiSanPham AS MaLSP, MaCongThuc AS MaNCC, GiaBan AS Gia from SanPham";
+                cmd.CommandText = "select MaSanPham AS MaSP, TenSanPham AS TenSP, MaLoaiSanPham AS MaLSP, MaCongThuc AS MaNCC, GiaBan AS Gia, HinhAnh from SanPham";
                 adapter.SelectCommand = cmd;
                 table.Clear();
                 adapter.Fill(table);
                 dataGridView1.DataSource = table;
+                if (dataGridView1.Columns.Contains("HinhAnh"))
+                {
+                    dataGridView1.Columns["HinhAnh"].Visible = false;
+                }
                 sqlcon.Close();
 
             }
@@ -311,6 +319,47 @@ namespace QLCHCF
             txtlsp.Text = dataGridView1.CurrentRow.Cells[2].Value.ToString();
             txtmncc.Text = dataGridView1.CurrentRow.Cells[3].Value.ToString();
             txtg.Text = dataGridView1.CurrentRow.Cells[4].Value.ToString();
+
+            string imgName = "";
+            if (dataGridView1.CurrentRow.Cells.Count > 5 && dataGridView1.CurrentRow.Cells[5].Value != null)
+            {
+                imgName = dataGridView1.CurrentRow.Cells[5].Value.ToString().Trim();
+            }
+            DisplayProductImage(imgName);
+        }
+
+        private void DisplayProductImage(string imageName)
+        {
+            if (string.IsNullOrEmpty(imageName))
+            {
+                picProduct.Image = null;
+                return;
+            }
+
+            string[] searchPaths = new string[]
+            {
+                System.IO.Path.Combine(Application.StartupPath, "Images", imageName),
+                System.IO.Path.Combine(Application.StartupPath, imageName),
+                System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", imageName),
+                System.IO.Path.Combine(System.IO.Directory.GetParent(Application.StartupPath).Parent.FullName, "Images", imageName)
+            };
+
+            foreach (string path in searchPaths)
+            {
+                if (System.IO.File.Exists(path))
+                {
+                    try
+                    {
+                        using (var ms = new System.IO.MemoryStream(System.IO.File.ReadAllBytes(path)))
+                        {
+                            picProduct.Image = Image.FromStream(ms);
+                        }
+                        return;
+                    }
+                    catch { }
+                }
+            }
+            picProduct.Image = null;
         }
 
         private void btnthoat_Click(object sender, EventArgs e)
