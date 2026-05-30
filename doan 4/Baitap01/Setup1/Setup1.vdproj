@@ -249,14 +249,14 @@
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:FALSE"
         "ProductVersion" = "8:1.0.0"
-        "Manufacturer" = "8:duanchvlxd"
+        "Manufacturer" = "8:duanqlchcf"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
         "Title" = "8:Setup1"
         "Subject" = "8:"
-        "ARPCONTACT" = "8:duanchvlxd"
+        "ARPCONTACT" = "8:duanqlchcf"
         "Keywords" = "8:"
-        "ARPCOMMENTS" = "8:chvlxd"
+        "ARPCOMMENTS" = "8:qlchcf"
         "ARPURLINFOABOUT" = "8:"
         "ARPPRODUCTICON" = "8:_007C0A4E4F564794A08875D9505449FB"
         "ARPIconIndex" = "3:0"
@@ -363,7 +363,7 @@
         {
             "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_295D5519D4F340CE8EE846CEF7C576DF"
             {
-            "Name" = "8:chvlxd"
+            "Name" = "8:qlchcf"
             "Arguments" = "8:"
             "Description" = "8:"
             "ShowCmd" = "3:1"
@@ -377,7 +377,7 @@
             }
             "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_9FD103D3497146F0BC6D8A14CD6F54D5"
             {
-            "Name" = "8:chvlxd"
+            "Name" = "8:qlchcf"
             "Arguments" = "8:"
             "Description" = "8:"
             "ShowCmd" = "3:1"
@@ -790,7 +790,7 @@
         {
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_60ED313D53D94F1EBC19690093F88A43"
             {
-            "SourcePath" = "8:..\\Baitap01\\obj\\Debug\\Baitap01.exe"
+            "SourcePath" = "8:..\\QLCHCF\\obj\\Debug\\QLCHCF.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_CB0D1A70E54A42818C74B3EA824554C9"
