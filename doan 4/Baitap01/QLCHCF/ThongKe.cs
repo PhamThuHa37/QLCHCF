@@ -18,12 +18,115 @@ namespace QLCHCF
         public ThongKe()
         {
             InitializeComponent();
+            StyleForm();
             txtnamt.Enabled = false;
             cbthang.Enabled = false;
             txtnamq.Enabled = false;
             cbquy.Enabled = false;
             txtnamn.Enabled = false;
         }
+
+        private void StyleForm()
+        {
+            Color beigeBg = Color.FromArgb(245, 240, 235);
+            Color darkEspresso = Color.FromArgb(90, 65, 50);
+            Color brownLabel = Color.FromArgb(100, 75, 60);
+            Color creamyInput = Color.FromArgb(252, 250, 248);
+
+            this.BackColor = beigeBg;
+            this.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, ((byte)(0)));
+
+            // Title Label
+            label1.ForeColor = darkEspresso;
+            label1.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+
+            // Labels
+            label2.ForeColor = brownLabel;
+            label2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            label3.ForeColor = brownLabel;
+            label3.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            label4.ForeColor = brownLabel;
+            label4.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            label5.ForeColor = brownLabel;
+            label5.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            label6.ForeColor = brownLabel;
+            label6.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            label7.ForeColor = brownLabel;
+            label7.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+
+            // GroupBox
+            groupBox1.BackColor = beigeBg;
+            groupBox1.ForeColor = darkEspresso;
+            groupBox1.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+
+            // RadioButtons
+            radioButton1.ForeColor = brownLabel;
+            radioButton1.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            radioButton2.ForeColor = brownLabel;
+            radioButton2.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            radioButton3.ForeColor = brownLabel;
+            radioButton3.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+
+            // TextBoxes
+            txtnamt.BackColor = creamyInput;
+            txtnamt.BorderStyle = BorderStyle.FixedSingle;
+            txtnamt.ForeColor = Color.FromArgb(60, 45, 35);
+
+            txtnamq.BackColor = creamyInput;
+            txtnamq.BorderStyle = BorderStyle.FixedSingle;
+            txtnamq.ForeColor = Color.FromArgb(60, 45, 35);
+
+            txtnamn.BackColor = creamyInput;
+            txtnamn.BorderStyle = BorderStyle.FixedSingle;
+            txtnamn.ForeColor = Color.FromArgb(60, 45, 35);
+
+            txttt.BackColor = creamyInput;
+            txttt.BorderStyle = BorderStyle.FixedSingle;
+            txttt.ForeColor = Color.FromArgb(60, 45, 35);
+            txttt.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+
+            // ComboBoxes
+            cbtimkiem.BackColor = creamyInput;
+            comboBox1.BackColor = creamyInput;
+            cbthang.BackColor = creamyInput;
+            cbquy.BackColor = creamyInput;
+
+            // DataGridView Styling
+            StyleGrid(dataGridView1);
+
+            // Buttons Styling
+            StyleButton(btntim, Color.FromArgb(120, 90, 70));
+            StyleButton(btntk, Color.FromArgb(90, 65, 50));
+            StyleButton(btnthoat, Color.FromArgb(160, 150, 140));
+        }
+
+        private void StyleGrid(DataGridView dgv)
+        {
+            dgv.BackgroundColor = Color.White;
+            dgv.BorderStyle = BorderStyle.None;
+            dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 245, 242);
+            dgv.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgv.RowHeadersVisible = false;
+            dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgv.GridColor = Color.FromArgb(230, 220, 210);
+            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(120, 90, 70);
+            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            dgv.EnableHeadersVisualStyles = false;
+            dgv.RowTemplate.Height = 30;
+            dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        }
+
+        private void StyleButton(Button btn, Color backColor)
+        {
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 0;
+            btn.BackColor = backColor;
+            btn.ForeColor = Color.White;
+            btn.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btn.Cursor = Cursors.Hand;
+        }
+
         void loaddata(string sql)
         {
             SqlCommand cmd;
@@ -347,6 +450,11 @@ namespace QLCHCF
             hethong ht = new hethong();
             ht.Show();
             this.Close();
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

@@ -64,8 +64,10 @@ namespace QLCHCF
             this.dataGridView1.Location = new System.Drawing.Point(16, 266);
             this.dataGridView1.Margin = new System.Windows.Forms.Padding(4);
             this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.Size = new System.Drawing.Size(540, 310);
             this.dataGridView1.TabIndex = 0;
+            this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             this.dataGridView1.Click += new System.EventHandler(this.dataGridView1_Click);
             // 
             // dataGridView2
@@ -74,6 +76,7 @@ namespace QLCHCF
             this.dataGridView2.Location = new System.Drawing.Point(582, 266);
             this.dataGridView2.Margin = new System.Windows.Forms.Padding(4);
             this.dataGridView2.Name = "dataGridView2";
+            this.dataGridView2.RowHeadersWidth = 51;
             this.dataGridView2.Size = new System.Drawing.Size(540, 310);
             this.dataGridView2.TabIndex = 1;
             // 
@@ -113,7 +116,7 @@ namespace QLCHCF
             this.labelSearch.Location = new System.Drawing.Point(20, 225);
             this.labelSearch.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelSearch.Name = "labelSearch";
-            this.labelSearch.Size = new System.Drawing.Size(64, 16);
+            this.labelSearch.Size = new System.Drawing.Size(68, 16);
             this.labelSearch.TabIndex = 5;
             this.labelSearch.Text = "Bộ lọc tìm:";
             // 
@@ -123,7 +126,7 @@ namespace QLCHCF
             this.labelMaCT.Location = new System.Drawing.Point(20, 25);
             this.labelMaCT.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelMaCT.Name = "labelMaCT";
-            this.labelMaCT.Size = new System.Drawing.Size(51, 16);
+            this.labelMaCT.Size = new System.Drawing.Size(50, 16);
             this.labelMaCT.TabIndex = 6;
             this.labelMaCT.Text = "Mã CT:";
             // 
@@ -133,7 +136,7 @@ namespace QLCHCF
             this.labelTenCT.Location = new System.Drawing.Point(20, 68);
             this.labelTenCT.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelTenCT.Name = "labelTenCT";
-            this.labelTenCT.Size = new System.Drawing.Size(56, 16);
+            this.labelTenCT.Size = new System.Drawing.Size(55, 16);
             this.labelTenCT.TabIndex = 7;
             this.labelTenCT.Text = "Tên CT:";
             // 
@@ -143,7 +146,7 @@ namespace QLCHCF
             this.labelCacBuoc.Location = new System.Drawing.Point(20, 110);
             this.labelCacBuoc.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelCacBuoc.Name = "labelCacBuoc";
-            this.labelCacBuoc.Size = new System.Drawing.Size(68, 16);
+            this.labelCacBuoc.Size = new System.Drawing.Size(66, 16);
             this.labelCacBuoc.TabIndex = 8;
             this.labelCacBuoc.Text = "Cách làm:";
             // 
@@ -283,7 +286,7 @@ namespace QLCHCF
             this.labelMaster.AutoSize = true;
             this.labelMaster.Location = new System.Drawing.Point(20, 246);
             this.labelMaster.Name = "labelMaster";
-            this.labelMaster.Size = new System.Drawing.Size(130, 16);
+            this.labelMaster.Size = new System.Drawing.Size(131, 16);
             this.labelMaster.TabIndex = 15;
             this.labelMaster.Text = "Danh sách công thức";
             // 
@@ -292,7 +295,7 @@ namespace QLCHCF
             this.labelDetails.AutoSize = true;
             this.labelDetails.Location = new System.Drawing.Point(582, 246);
             this.labelDetails.Name = "labelDetails";
-            this.labelDetails.Size = new System.Drawing.Size(113, 16);
+            this.labelDetails.Size = new System.Drawing.Size(117, 16);
             this.labelDetails.TabIndex = 16;
             this.labelDetails.Text = "Chi tiết nguyên liệu";
             // 
@@ -301,7 +304,7 @@ namespace QLCHCF
             this.labelImage.AutoSize = true;
             this.labelImage.Location = new System.Drawing.Point(340, 3);
             this.labelImage.Name = "labelImage";
-            this.labelImage.Size = new System.Drawing.Size(91, 16);
+            this.labelImage.Size = new System.Drawing.Size(92, 16);
             this.labelImage.TabIndex = 17;
             this.labelImage.Text = "Ảnh sản phẩm";
             // 

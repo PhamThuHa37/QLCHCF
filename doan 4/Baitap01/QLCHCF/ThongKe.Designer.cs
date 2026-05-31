@@ -67,18 +67,22 @@ namespace QLCHCF
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(12, 108);
+            this.dataGridView1.Location = new System.Drawing.Point(16, 133);
+            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(369, 204);
+            this.dataGridView1.RowHeadersWidth = 51;
+            this.dataGridView1.Size = new System.Drawing.Size(492, 251);
             this.dataGridView1.TabIndex = 0;
+            this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Times New Roman", 26.25F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(229, 19);
+            this.label1.Location = new System.Drawing.Point(305, 23);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(196, 41);
+            this.label1.Size = new System.Drawing.Size(248, 51);
             this.label1.TabIndex = 1;
             this.label1.Text = "THỐNG KÊ";
             // 
@@ -98,41 +102,46 @@ namespace QLCHCF
             "10",
             "11",
             "12"});
-            this.cbthang.Location = new System.Drawing.Point(53, 61);
+            this.cbthang.Location = new System.Drawing.Point(71, 75);
+            this.cbthang.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cbthang.Name = "cbthang";
-            this.cbthang.Size = new System.Drawing.Size(43, 21);
+            this.cbthang.Size = new System.Drawing.Size(56, 24);
             this.cbthang.TabIndex = 2;
             // 
             // txtnamt
             // 
-            this.txtnamt.Location = new System.Drawing.Point(143, 62);
+            this.txtnamt.Location = new System.Drawing.Point(191, 76);
+            this.txtnamt.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtnamt.Name = "txtnamt";
-            this.txtnamt.Size = new System.Drawing.Size(56, 20);
+            this.txtnamt.Size = new System.Drawing.Size(73, 22);
             this.txtnamt.TabIndex = 3;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(12, 64);
+            this.label2.Location = new System.Drawing.Point(16, 79);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(38, 13);
+            this.label2.Size = new System.Drawing.Size(46, 16);
             this.label2.TabIndex = 4;
             this.label2.Text = "Tháng";
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(108, 65);
+            this.label3.Location = new System.Drawing.Point(144, 80);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(29, 13);
+            this.label3.Size = new System.Drawing.Size(36, 16);
             this.label3.TabIndex = 5;
             this.label3.Text = "Năm";
             // 
             // btntim
             // 
-            this.btntim.Location = new System.Drawing.Point(101, 78);
+            this.btntim.Location = new System.Drawing.Point(135, 96);
+            this.btntim.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btntim.Name = "btntim";
-            this.btntim.Size = new System.Drawing.Size(75, 23);
+            this.btntim.Size = new System.Drawing.Size(100, 28);
             this.btntim.TabIndex = 7;
             this.btntim.Text = "Tìm kiếm";
             this.btntim.UseVisualStyleBackColor = true;
@@ -153,34 +162,39 @@ namespace QLCHCF
             this.groupBox1.Controls.Add(this.cbthang);
             this.groupBox1.Controls.Add(this.label2);
             this.groupBox1.Controls.Add(this.label3);
-            this.groupBox1.Location = new System.Drawing.Point(401, 108);
+            this.groupBox1.Location = new System.Drawing.Point(535, 133);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(210, 204);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox1.Size = new System.Drawing.Size(280, 251);
             this.groupBox1.TabIndex = 8;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Thao tác";
             // 
             // txtnamn
             // 
-            this.txtnamn.Location = new System.Drawing.Point(53, 161);
+            this.txtnamn.Location = new System.Drawing.Point(71, 198);
+            this.txtnamn.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtnamn.Name = "txtnamn";
-            this.txtnamn.Size = new System.Drawing.Size(56, 20);
+            this.txtnamn.Size = new System.Drawing.Size(73, 22);
             this.txtnamn.TabIndex = 13;
             // 
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(18, 164);
+            this.label6.Location = new System.Drawing.Point(24, 202);
+            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(29, 13);
+            this.label6.Size = new System.Drawing.Size(36, 16);
             this.label6.TabIndex = 14;
             this.label6.Text = "Năm";
             // 
             // txtnamq
             // 
-            this.txtnamq.Location = new System.Drawing.Point(143, 112);
+            this.txtnamq.Location = new System.Drawing.Point(191, 138);
+            this.txtnamq.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtnamq.Name = "txtnamq";
-            this.txtnamq.Size = new System.Drawing.Size(56, 20);
+            this.txtnamq.Size = new System.Drawing.Size(73, 22);
             this.txtnamq.TabIndex = 10;
             // 
             // cbquy
@@ -191,35 +205,39 @@ namespace QLCHCF
             "2",
             "3",
             "4"});
-            this.cbquy.Location = new System.Drawing.Point(53, 111);
+            this.cbquy.Location = new System.Drawing.Point(71, 137);
+            this.cbquy.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cbquy.Name = "cbquy";
-            this.cbquy.Size = new System.Drawing.Size(43, 21);
+            this.cbquy.Size = new System.Drawing.Size(56, 24);
             this.cbquy.TabIndex = 9;
             // 
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(21, 114);
+            this.label4.Location = new System.Drawing.Point(28, 140);
+            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(26, 13);
+            this.label4.Size = new System.Drawing.Size(31, 16);
             this.label4.TabIndex = 11;
             this.label4.Text = "Quý";
             // 
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(108, 115);
+            this.label5.Location = new System.Drawing.Point(144, 142);
+            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(29, 13);
+            this.label5.Size = new System.Drawing.Size(36, 16);
             this.label5.TabIndex = 12;
             this.label5.Text = "Năm";
             // 
             // radioButton3
             // 
             this.radioButton3.AutoSize = true;
-            this.radioButton3.Location = new System.Drawing.Point(15, 138);
+            this.radioButton3.Location = new System.Drawing.Point(20, 170);
+            this.radioButton3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.radioButton3.Name = "radioButton3";
-            this.radioButton3.Size = new System.Drawing.Size(118, 17);
+            this.radioButton3.Size = new System.Drawing.Size(143, 20);
             this.radioButton3.TabIndex = 8;
             this.radioButton3.TabStop = true;
             this.radioButton3.Text = "Thống kê theo năm";
@@ -229,9 +247,10 @@ namespace QLCHCF
             // radioButton2
             // 
             this.radioButton2.AutoSize = true;
-            this.radioButton2.Location = new System.Drawing.Point(15, 88);
+            this.radioButton2.Location = new System.Drawing.Point(20, 108);
+            this.radioButton2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.radioButton2.Name = "radioButton2";
-            this.radioButton2.Size = new System.Drawing.Size(115, 17);
+            this.radioButton2.Size = new System.Drawing.Size(139, 20);
             this.radioButton2.TabIndex = 7;
             this.radioButton2.TabStop = true;
             this.radioButton2.Text = "Thống kê theo quý";
@@ -241,9 +260,10 @@ namespace QLCHCF
             // radioButton1
             // 
             this.radioButton1.AutoSize = true;
-            this.radioButton1.Location = new System.Drawing.Point(15, 38);
+            this.radioButton1.Location = new System.Drawing.Point(20, 47);
+            this.radioButton1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.radioButton1.Name = "radioButton1";
-            this.radioButton1.Size = new System.Drawing.Size(125, 17);
+            this.radioButton1.Size = new System.Drawing.Size(150, 20);
             this.radioButton1.TabIndex = 6;
             this.radioButton1.TabStop = true;
             this.radioButton1.Text = "Thống kê theo tháng";
@@ -256,17 +276,19 @@ namespace QLCHCF
             this.comboBox1.Items.AddRange(new object[] {
             "Thống kê hàng nhập",
             "Thống kê doanh thu"});
-            this.comboBox1.Location = new System.Drawing.Point(195, 80);
+            this.comboBox1.Location = new System.Drawing.Point(260, 98);
+            this.comboBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(186, 21);
+            this.comboBox1.Size = new System.Drawing.Size(247, 24);
             this.comboBox1.TabIndex = 9;
             this.comboBox1.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
             // 
             // btntk
             // 
-            this.btntk.Location = new System.Drawing.Point(401, 325);
+            this.btntk.Location = new System.Drawing.Point(535, 400);
+            this.btntk.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btntk.Name = "btntk";
-            this.btntk.Size = new System.Drawing.Size(75, 23);
+            this.btntk.Size = new System.Drawing.Size(100, 28);
             this.btntk.TabIndex = 10;
             this.btntk.Text = "Thống kê";
             this.btntk.UseVisualStyleBackColor = true;
@@ -274,9 +296,10 @@ namespace QLCHCF
             // 
             // btnthoat
             // 
-            this.btnthoat.Location = new System.Drawing.Point(536, 325);
+            this.btnthoat.Location = new System.Drawing.Point(715, 400);
+            this.btnthoat.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnthoat.Name = "btnthoat";
-            this.btnthoat.Size = new System.Drawing.Size(75, 23);
+            this.btnthoat.Size = new System.Drawing.Size(100, 28);
             this.btnthoat.TabIndex = 11;
             this.btnthoat.Text = "Quay lại";
             this.btnthoat.UseVisualStyleBackColor = true;
@@ -285,17 +308,19 @@ namespace QLCHCF
             // txttt
             // 
             this.txttt.Enabled = false;
-            this.txttt.Location = new System.Drawing.Point(265, 327);
+            this.txttt.Location = new System.Drawing.Point(353, 402);
+            this.txttt.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txttt.Name = "txttt";
-            this.txttt.Size = new System.Drawing.Size(116, 20);
+            this.txttt.Size = new System.Drawing.Size(153, 22);
             this.txttt.TabIndex = 12;
             // 
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(207, 331);
+            this.label7.Location = new System.Drawing.Point(276, 407);
+            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(52, 13);
+            this.label7.Size = new System.Drawing.Size(63, 16);
             this.label7.TabIndex = 13;
             this.label7.Text = "Tổng tiền";
             // 
@@ -304,9 +329,10 @@ namespace QLCHCF
             this.cbtimkiem.DataSource = this.qLSPBindingSource;
             this.cbtimkiem.DisplayMember = "MaSP";
             this.cbtimkiem.FormattingEnabled = true;
-            this.cbtimkiem.Location = new System.Drawing.Point(12, 78);
+            this.cbtimkiem.Location = new System.Drawing.Point(16, 96);
+            this.cbtimkiem.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cbtimkiem.Name = "cbtimkiem";
-            this.cbtimkiem.Size = new System.Drawing.Size(77, 21);
+            this.cbtimkiem.Size = new System.Drawing.Size(101, 24);
             this.cbtimkiem.TabIndex = 14;
             this.cbtimkiem.ValueMember = "MaSP";
             // 
@@ -331,9 +357,9 @@ namespace QLCHCF
             // 
             // ThongKe
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(617, 354);
+            this.ClientSize = new System.Drawing.Size(823, 436);
             this.Controls.Add(this.cbtimkiem);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.txttt);
@@ -344,6 +370,7 @@ namespace QLCHCF
             this.Controls.Add(this.btntim);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.dataGridView1);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "ThongKe";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "s";

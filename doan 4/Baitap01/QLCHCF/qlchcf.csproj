@@ -216,6 +216,9 @@
     <EmbeddedResource Include="Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="QLCongThuc.resx">
+      <DependentUpon>QLCongThuc.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="QLLSP.resx">
       <DependentUpon>QLLSP.cs</DependentUpon>
     </EmbeddedResource>

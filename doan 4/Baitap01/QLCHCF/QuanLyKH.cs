@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -14,12 +14,34 @@ namespace QLCHCF
     public partial class QuanLyKH : Form
     {
         private string strConnect = DBConnect.strcon;
+        private bool isAdding = false;
 
         public QuanLyKH()
         {
             InitializeComponent();
             StyleForm(); // Áp dụng giao diện tone Nâu - Be sang trọng
             LoadData();
+            DisableFields();
+        }
+
+        private void DisableFields()
+        {
+            textBox1.Enabled = false;
+            textBox2.Enabled = false;
+            textBox3.Enabled = false;
+            textBox4.Enabled = false;
+            textBox9.Enabled = false;
+            btnLuu.Enabled = false;
+        }
+
+        private void EnableFields(bool editCode)
+        {
+            textBox1.Enabled = editCode;
+            textBox2.Enabled = true;
+            textBox3.Enabled = true;
+            textBox4.Enabled = true;
+            textBox9.Enabled = true;
+            btnLuu.Enabled = true;
         }
 
         // Tự động thiết kế giao diện tone Nâu - Be ấm áp, hiện đại (Wow Aesthetic)
@@ -141,8 +163,29 @@ namespace QLCHCF
             }
         }
 
-        // Nút Thêm khách hàng
+        // Nút Thêm khách hàng - Chuyển sang trạng thái Thêm
         private void button1_Click(object sender, EventArgs e)
+        {
+            Reset();
+            EnableFields(true);
+            isAdding = true;
+            textBox1.Focus();
+        }
+
+        // Nút Sửa khách hàng - Chuyển sang trạng thái Sửa
+        private void button2_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(textBox1.Text))
+            {
+                MessageBox.Show("Vui lòng chọn khách hàng cần sửa!");
+                return;
+            }
+            EnableFields(false);
+            isAdding = false;
+        }
+
+        // Nút Lưu khách hàng - Thực thi lưu Thêm/Sửa vào CSDL
+        private void btnLuu_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(textBox1.Text) || string.IsNullOrWhiteSpace(textBox2.Text))
             {
@@ -154,66 +197,64 @@ namespace QLCHCF
             {
                 using (SqlConnection conn = new SqlConnection(strConnect))
                 {
-                    string sql = "INSERT INTO KhachHang (MaKhachHang, TenKhachHang, SoDienThoai, DiemTichLuy) VALUES (@ma, @ten, @sdt, @diem)";
-                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    conn.Open();
+                    if (isAdding)
                     {
-                        conn.Open();
-                        cmd.Parameters.AddWithValue("@ma", textBox1.Text.Trim());
-                        cmd.Parameters.AddWithValue("@ten", textBox2.Text.Trim());
-                        cmd.Parameters.AddWithValue("@sdt", textBox3.Text.Trim());
+                        // Kiểm tra trùng Mã khách hàng
+                        string checkSql = "SELECT COUNT(*) FROM KhachHang WHERE MaKhachHang = @ma";
+                        using (SqlCommand cmdCheck = new SqlCommand(checkSql, conn))
+                        {
+                            cmdCheck.Parameters.AddWithValue("@ma", textBox1.Text.Trim());
+                            int count = Convert.ToInt32(cmdCheck.ExecuteScalar());
+                            if (count > 0)
+                            {
+                                MessageBox.Show("Mã khách hàng đã tồn tại! Vui lòng chọn mã khác.");
+                                return;
+                            }
+                        }
 
-                        int diem = 0;
-                        int.TryParse(textBox4.Text, out diem);
-                        cmd.Parameters.AddWithValue("@diem", diem);
+                        // Thêm mới
+                        string sql = "INSERT INTO KhachHang (MaKhachHang, TenKhachHang, SoDienThoai, DiemTichLuy) VALUES (@ma, @ten, @sdt, @diem)";
+                        using (SqlCommand cmd = new SqlCommand(sql, conn))
+                        {
+                            cmd.Parameters.AddWithValue("@ma", textBox1.Text.Trim());
+                            cmd.Parameters.AddWithValue("@ten", textBox2.Text.Trim());
+                            cmd.Parameters.AddWithValue("@sdt", textBox3.Text.Trim());
 
-                        cmd.ExecuteNonQuery();
+                            int diem = 0;
+                            int.TryParse(textBox4.Text, out diem);
+                            cmd.Parameters.AddWithValue("@diem", diem);
+
+                            cmd.ExecuteNonQuery();
+                        }
+                        MessageBox.Show("Thêm khách hàng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    else
+                    {
+                        // Cập nhật
+                        string sql = "UPDATE KhachHang SET TenKhachHang=@ten, SoDienThoai=@sdt, DiemTichLuy=@diem WHERE MaKhachHang=@ma";
+                        using (SqlCommand cmd = new SqlCommand(sql, conn))
+                        {
+                            cmd.Parameters.AddWithValue("@ma", textBox1.Text.Trim());
+                            cmd.Parameters.AddWithValue("@ten", textBox2.Text.Trim());
+                            cmd.Parameters.AddWithValue("@sdt", textBox3.Text.Trim());
+
+                            int diem = 0;
+                            int.TryParse(textBox4.Text, out diem);
+                            cmd.Parameters.AddWithValue("@diem", diem);
+
+                            cmd.ExecuteNonQuery();
+                        }
+                        MessageBox.Show("Đã sửa thông tin khách hàng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                 }
-                MessageBox.Show("Thêm khách hàng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadData();
                 Reset();
+                DisableFields();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi: Mã khách hàng đã tồn tại hoặc dữ liệu không hợp lệ! " + ex.Message);
-            }
-        }
-
-        // Nút Sửa khách hàng
-        private void button2_Click(object sender, EventArgs e)
-        {
-            if (string.IsNullOrWhiteSpace(textBox1.Text))
-            {
-                MessageBox.Show("Vui lòng chọn khách hàng cần sửa!");
-                return;
-            }
-
-            try
-            {
-                using (SqlConnection conn = new SqlConnection(strConnect))
-                {
-                    string sql = "UPDATE KhachHang SET TenKhachHang=@ten, SoDienThoai=@sdt, DiemTichLuy=@diem WHERE MaKhachHang=@ma";
-                    using (SqlCommand cmd = new SqlCommand(sql, conn))
-                    {
-                        conn.Open();
-                        cmd.Parameters.AddWithValue("@ma", textBox1.Text.Trim());
-                        cmd.Parameters.AddWithValue("@ten", textBox2.Text.Trim());
-                        cmd.Parameters.AddWithValue("@sdt", textBox3.Text.Trim());
-
-                        int diem = 0;
-                        int.TryParse(textBox4.Text, out diem);
-                        cmd.Parameters.AddWithValue("@diem", diem);
-
-                        cmd.ExecuteNonQuery();
-                    }
-                }
-                MessageBox.Show("Đã sửa thông tin khách hàng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LoadData();
-                Reset();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi cập nhật: " + ex.Message, "Lỗi SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi lưu trữ dữ liệu: " + ex.Message, "Lỗi SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -253,7 +294,7 @@ namespace QLCHCF
                 textBox3.Text = row.Cells["SDT"].Value?.ToString() ?? "";
                 textBox4.Text = row.Cells["DC"].Value?.ToString() ?? "";
                 
-                textBox1.Enabled = false; // Khóa trường Mã khách hàng chính
+                DisableFields();
             }
         }
 
@@ -283,6 +324,7 @@ namespace QLCHCF
                     MessageBox.Show("Xóa khách hàng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadData();
                     Reset();
+                    DisableFields();
                 }
                 catch (SqlException ex)
                 {
@@ -309,15 +351,15 @@ namespace QLCHCF
             textBox9.Text = "";
             textBox3.Text = "";
             textBox4.Text = "";
-            textBox1.Enabled = true;
         }
 
-        // Nút Reload danh sách
+        // Nút Làm mới danh sách
         private void button6_Click(object sender, EventArgs e)
         {
             Reset();
             textBox5.Text = "";
             LoadData();
+            DisableFields();
         }
 
         // Nút Quay lại hệ thống chính
