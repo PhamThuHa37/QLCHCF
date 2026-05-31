@@ -12,7 +12,7 @@ namespace QLCHCF
     class DBConnect
     {
         static SqlConnection sqlcon;
-        public static string strcon = @"Data Source=.;Initial Catalog=QuanLyQuanCaFe;Integrated Security=True";
+        public static string strcon = @"Data Source=HUONGLT\SQLEXPRESS;Initial Catalog=QuanLyQuanCaFe;Integrated Security=True";
         public static bool updateData(string sql)
         {
             sqlcon = new SqlConnection(strcon);

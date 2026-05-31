@@ -1,2 +1,2 @@
-# QLVLXD_winform-c-
-đồ án lập trình .NET  (winform c# quản lý cửa hàng) 
+# QLCHCF_winform-c-
+Bài tập lớn lập trình .NET  (winform c# quản lý cửa hàng) 
