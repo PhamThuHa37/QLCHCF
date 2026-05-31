@@ -22,34 +22,26 @@ namespace QLCHCF
 
         private void ApplyRolePermissions()
         {
-            // q: 1=Admin, 2=Pha chế, 3=Thu ngân, 4=Kho
-            if (q == 2) // Pha chế
+            // q: 1=Quản lý, 3=Nhân viên, 4=Nhân viên kho
+            // Safe fallback: Chuyển đổi mã quyền cũ '0' hoặc '2' sang '3' (Nhân viên) để bảo mật
+            if (q == 0 || q == 2)
             {
-                itemQLTK.Visible = false;
-                itemQLNS.Visible = false;
-                itemQLMH.Visible = false;
-                quảnLýNhậpHàngToolStripMenuItem.Visible = false;
-                itemthongke.Visible = false;
-                quảnLýBànToolStripMenuItem.Visible = false;
-                quảnLýKhuyếnMạiToolStripMenuItem.Visible = false;
-                quảnLýKháchHàngToolStripMenuItem.Visible = false;
+                q = 3;
             }
-            else if (q == 3) // Thu ngân
+
+            if (q == 3) // Nhân viên
             {
                 itemQLTK.Visible = false;
                 itemQLNS.Visible = false;
-                itemQLMH.Visible = false;
-                itemQLCT.Visible = false;
                 quảnLýNhậpHàngToolStripMenuItem.Visible = false;
                 itemthongke.Visible = false;
                 quảnLýKhuyếnMạiToolStripMenuItem.Visible = false;
+                itemBCTK.Visible = false;
             }
-            else if (q == 4) // Kho
+            else if (q == 4) // Nhân viên kho
             {
-                quảnLýHoáĐơnToolStripMenuItem.Visible = false;
                 itemQLTK.Visible = false;
                 itemQLNS.Visible = false;
-                itemQLMH.Visible = false;
                 itemQLCT.Visible = false;
                 itemthongke.Visible = false;
                 quảnLýBànToolStripMenuItem.Visible = false;
@@ -168,6 +160,13 @@ namespace QLCHCF
         {
             QLCongThuc ct = new QLCongThuc();
             ct.Show();
+            this.Hide();
+        }
+
+        private void itemBCTK_Click(object sender, EventArgs e)
+        {
+            BaoCaoTonKho bctk = new BaoCaoTonKho();
+            bctk.Show();
             this.Hide();
         }
     }

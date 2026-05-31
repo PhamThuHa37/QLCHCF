@@ -37,22 +37,23 @@ namespace QLCHCF
             this.thoátToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.chứcNăngToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.itemQLTK = new System.Windows.Forms.ToolStripMenuItem();
-            this.itemQLCT = new System.Windows.Forms.ToolStripMenuItem();
             this.itemQLNS = new System.Windows.Forms.ToolStripMenuItem();
             this.itemNV = new System.Windows.Forms.ToolStripMenuItem();
             this.itemCV = new System.Windows.Forms.ToolStripMenuItem();
             this.itemQLMH = new System.Windows.Forms.ToolStripMenuItem();
             this.itemSP = new System.Windows.Forms.ToolStripMenuItem();
             this.itemLSP = new System.Windows.Forms.ToolStripMenuItem();
-            this.itemCC = new System.Windows.Forms.ToolStripMenuItem();
+            this.itemQLCT = new System.Windows.Forms.ToolStripMenuItem();
             this.quảnLýHoáĐơnToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.quảnLýNhậpHàngToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.itemNCC = new System.Windows.Forms.ToolStripMenuItem();
             this.itemPN = new System.Windows.Forms.ToolStripMenuItem();
+            this.itemBCTK = new System.Windows.Forms.ToolStripMenuItem();
             this.itemthongke = new System.Windows.Forms.ToolStripMenuItem();
             this.quảnLýBànToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.quảnLýKhuyếnMạiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.quảnLýKháchHàngToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.itemCC = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -108,6 +109,7 @@ namespace QLCHCF
             this.itemQLCT,
             this.quảnLýHoáĐơnToolStripMenuItem,
             this.quảnLýNhậpHàngToolStripMenuItem,
+            this.itemBCTK,
             this.itemthongke,
             this.quảnLýBànToolStripMenuItem,
             this.quảnLýKhuyếnMạiToolStripMenuItem,
@@ -119,7 +121,7 @@ namespace QLCHCF
             // itemQLTK
             // 
             this.itemQLTK.Name = "itemQLTK";
-            this.itemQLTK.Size = new System.Drawing.Size(224, 26);
+            this.itemQLTK.Size = new System.Drawing.Size(221, 26);
             this.itemQLTK.Text = "quản lý tài khoản";
             this.itemQLTK.Click += new System.EventHandler(this.itemQLTK_Click);
             // 
@@ -129,20 +131,20 @@ namespace QLCHCF
             this.itemNV,
             this.itemCV});
             this.itemQLNS.Name = "itemQLNS";
-            this.itemQLNS.Size = new System.Drawing.Size(224, 26);
+            this.itemQLNS.Size = new System.Drawing.Size(221, 26);
             this.itemQLNS.Text = "quản lý nhân sự";
             // 
             // itemNV
             // 
             this.itemNV.Name = "itemNV";
-            this.itemNV.Size = new System.Drawing.Size(224, 26);
+            this.itemNV.Size = new System.Drawing.Size(155, 26);
             this.itemNV.Text = "nhân viên";
             this.itemNV.Click += new System.EventHandler(this.itemNV_Click);
             // 
             // itemCV
             // 
             this.itemCV.Name = "itemCV";
-            this.itemCV.Size = new System.Drawing.Size(224, 26);
+            this.itemCV.Size = new System.Drawing.Size(155, 26);
             this.itemCV.Text = "chức vụ";
             this.itemCV.Click += new System.EventHandler(this.itemCV_Click);
             // 
@@ -152,41 +154,34 @@ namespace QLCHCF
             this.itemSP,
             this.itemLSP});
             this.itemQLMH.Name = "itemQLMH";
-            this.itemQLMH.Size = new System.Drawing.Size(224, 26);
+            this.itemQLMH.Size = new System.Drawing.Size(221, 26);
             this.itemQLMH.Text = "quản lý mặt hàng";
-            // 
-            // itemQLCT
-            // 
-            this.itemQLCT.Name = "itemQLCT";
-            this.itemQLCT.Size = new System.Drawing.Size(224, 26);
-            this.itemQLCT.Text = "quản lý công thức";
-            this.itemQLCT.Click += new System.EventHandler(this.itemQLCT_Click);
             // 
             // itemSP
             // 
             this.itemSP.Name = "itemSP";
-            this.itemSP.Size = new System.Drawing.Size(224, 26);
+            this.itemSP.Size = new System.Drawing.Size(185, 26);
             this.itemSP.Text = "sản phẩm";
             this.itemSP.Click += new System.EventHandler(this.itemSP_Click);
             // 
             // itemLSP
             // 
             this.itemLSP.Name = "itemLSP";
-            this.itemLSP.Size = new System.Drawing.Size(224, 26);
+            this.itemLSP.Size = new System.Drawing.Size(185, 26);
             this.itemLSP.Text = "loại sản phẩm";
             this.itemLSP.Click += new System.EventHandler(this.itemLSP_Click);
             // 
-            // itemCC
+            // itemQLCT
             // 
-            this.itemCC.Name = "itemCC";
-            this.itemCC.Size = new System.Drawing.Size(224, 26);
-            this.itemCC.Text = "chấm công";
-            this.itemCC.Click += new System.EventHandler(this.itemCC_Click);
+            this.itemQLCT.Name = "itemQLCT";
+            this.itemQLCT.Size = new System.Drawing.Size(221, 26);
+            this.itemQLCT.Text = "quản lý công thức";
+            this.itemQLCT.Click += new System.EventHandler(this.itemQLCT_Click);
             // 
             // quảnLýHoáĐơnToolStripMenuItem
             // 
             this.quảnLýHoáĐơnToolStripMenuItem.Name = "quảnLýHoáĐơnToolStripMenuItem";
-            this.quảnLýHoáĐơnToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.quảnLýHoáĐơnToolStripMenuItem.Size = new System.Drawing.Size(221, 26);
             this.quảnLýHoáĐơnToolStripMenuItem.Text = "quản lý hoá đơn";
             this.quảnLýHoáĐơnToolStripMenuItem.Click += new System.EventHandler(this.quảnLýHoáĐơnToolStripMenuItem_Click);
             // 
@@ -196,60 +191,75 @@ namespace QLCHCF
             this.itemNCC,
             this.itemPN});
             this.quảnLýNhậpHàngToolStripMenuItem.Name = "quảnLýNhậpHàngToolStripMenuItem";
-            this.quảnLýNhậpHàngToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.quảnLýNhậpHàngToolStripMenuItem.Size = new System.Drawing.Size(221, 26);
             this.quảnLýNhậpHàngToolStripMenuItem.Text = "quản lý nhập hàng";
             // 
             // itemNCC
             // 
             this.itemNCC.Name = "itemNCC";
-            this.itemNCC.Size = new System.Drawing.Size(224, 26);
+            this.itemNCC.Size = new System.Drawing.Size(180, 26);
             this.itemNCC.Text = "nhà cung cấp";
             this.itemNCC.Click += new System.EventHandler(this.itemNCC_Click);
             // 
             // itemPN
             // 
             this.itemPN.Name = "itemPN";
-            this.itemPN.Size = new System.Drawing.Size(224, 26);
+            this.itemPN.Size = new System.Drawing.Size(180, 26);
             this.itemPN.Text = "phiếu nhập";
             this.itemPN.Click += new System.EventHandler(this.itemPN_Click);
+            // 
+            // itemBCTK
+            // 
+            this.itemBCTK.Name = "itemBCTK";
+            this.itemBCTK.Size = new System.Drawing.Size(221, 26);
+            this.itemBCTK.Text = "báo cáo tồn kho";
+            this.itemBCTK.Click += new System.EventHandler(this.itemBCTK_Click);
             // 
             // itemthongke
             // 
             this.itemthongke.Name = "itemthongke";
-            this.itemthongke.Size = new System.Drawing.Size(224, 26);
+            this.itemthongke.Size = new System.Drawing.Size(221, 26);
             this.itemthongke.Text = "thống kê";
             this.itemthongke.Click += new System.EventHandler(this.itemthongke_Click);
             // 
             // quảnLýBànToolStripMenuItem
             // 
             this.quảnLýBànToolStripMenuItem.Name = "quảnLýBànToolStripMenuItem";
-            this.quảnLýBànToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.quảnLýBànToolStripMenuItem.Size = new System.Drawing.Size(221, 26);
             this.quảnLýBànToolStripMenuItem.Text = "Quản lý bàn";
             this.quảnLýBànToolStripMenuItem.Click += new System.EventHandler(this.quảnLýBànToolStripMenuItem_Click);
             // 
             // quảnLýKhuyếnMạiToolStripMenuItem
             // 
             this.quảnLýKhuyếnMạiToolStripMenuItem.Name = "quảnLýKhuyếnMạiToolStripMenuItem";
-            this.quảnLýKhuyếnMạiToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.quảnLýKhuyếnMạiToolStripMenuItem.Size = new System.Drawing.Size(221, 26);
             this.quảnLýKhuyếnMạiToolStripMenuItem.Text = "Quản lý khuyến mại";
             this.quảnLýKhuyếnMạiToolStripMenuItem.Click += new System.EventHandler(this.quảnLýKhuyếnMạiToolStripMenuItem_Click);
             // 
             // quảnLýKháchHàngToolStripMenuItem
             // 
             this.quảnLýKháchHàngToolStripMenuItem.Name = "quảnLýKháchHàngToolStripMenuItem";
-            this.quảnLýKháchHàngToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.quảnLýKháchHàngToolStripMenuItem.Size = new System.Drawing.Size(221, 26);
             this.quảnLýKháchHàngToolStripMenuItem.Text = "Quản lý khách hàng";
             this.quảnLýKháchHàngToolStripMenuItem.Click += new System.EventHandler(this.itemKH_Click);
+            // 
+            // itemCC
+            // 
+            this.itemCC.Name = "itemCC";
+            this.itemCC.Size = new System.Drawing.Size(224, 26);
+            this.itemCC.Text = "chấm công";
+            this.itemCC.Click += new System.EventHandler(this.itemCC_Click);
             // 
             // hethong
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(929, 514);
             this.Controls.Add(this.menuStrip1);
             this.MainMenuStrip = this.menuStrip1;
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "hethong";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Hệ thống";
@@ -285,5 +295,6 @@ namespace QLCHCF
         private System.Windows.Forms.ToolStripMenuItem quảnLýKhuyếnMạiToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem quảnLýKháchHàngToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem itemQLCT;
+        private System.Windows.Forms.ToolStripMenuItem itemBCTK;
     }
 }

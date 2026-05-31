@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -39,7 +39,7 @@ namespace QLCHCF
             {
                 sqlcon = new SqlConnection(strcon);
                 sqlcon.Open();
-                string dmk = "update QLTK set MK='" + txtmkm.Text + "' where TK='" + tk + "'";
+                string dmk = "update QLTK set MK='" + PasswordHasher.HashPassword(txtmkm.Text) + "' where TK='" + tk + "'";
                 SqlCommand cmddmk = new SqlCommand(dmk, sqlcon);
                 cmddmk.ExecuteNonQuery();
                 sqlcon.Close();

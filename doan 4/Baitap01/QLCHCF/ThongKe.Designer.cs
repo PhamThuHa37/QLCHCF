@@ -1,4 +1,4 @@
-﻿
+
 namespace QLCHCF
 {
     partial class ThongKe
@@ -30,8 +30,15 @@ namespace QLCHCF
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.label1 = new System.Windows.Forms.Label();
+            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.tabPageGrid = new System.Windows.Forms.TabPage();
+            this.tabPageChart = new System.Windows.Forms.TabPage();
+            this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.cbthang = new System.Windows.Forms.ComboBox();
             this.txtnamt = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
@@ -49,6 +56,7 @@ namespace QLCHCF
             this.radioButton1 = new System.Windows.Forms.RadioButton();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.btntk = new System.Windows.Forms.Button();
+            this.btnExport = new System.Windows.Forms.Button();
             this.btnthoat = new System.Windows.Forms.Button();
             this.txttt = new System.Windows.Forms.TextBox();
             this.label7 = new System.Windows.Forms.Label();
@@ -58,6 +66,10 @@ namespace QLCHCF
             this.qlchcfDBDataSetBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.qLSPTableAdapter = new QLCHCF.qlchcfDBDataSetTableAdapters.QLSPTableAdapter();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.tabControl1.SuspendLayout();
+            this.tabPageGrid.SuspendLayout();
+            this.tabPageChart.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.qLSPBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.qlchcfDBDataSet)).BeginInit();
@@ -67,11 +79,11 @@ namespace QLCHCF
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(16, 133);
-            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dataGridView1.Location = new System.Drawing.Point(6, 6);
+            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.Size = new System.Drawing.Size(492, 251);
+            this.dataGridView1.Size = new System.Drawing.Size(472, 210);
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
@@ -85,6 +97,55 @@ namespace QLCHCF
             this.label1.Size = new System.Drawing.Size(248, 51);
             this.label1.TabIndex = 1;
             this.label1.Text = "THỐNG KÊ";
+            // 
+            // tabControl1
+            // 
+            this.tabControl1.Controls.Add(this.tabPageGrid);
+            this.tabControl1.Controls.Add(this.tabPageChart);
+            this.tabControl1.Location = new System.Drawing.Point(16, 133);
+            this.tabControl1.Name = "tabControl1";
+            this.tabControl1.SelectedIndex = 0;
+            this.tabControl1.Size = new System.Drawing.Size(492, 251);
+            this.tabControl1.TabIndex = 0;
+            // 
+            // tabPageGrid
+            // 
+            this.tabPageGrid.Controls.Add(this.dataGridView1);
+            this.tabPageGrid.Location = new System.Drawing.Point(4, 25);
+            this.tabPageGrid.Name = "tabPageGrid";
+            this.tabPageGrid.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPageGrid.Size = new System.Drawing.Size(484, 222);
+            this.tabPageGrid.TabIndex = 0;
+            this.tabPageGrid.Text = "Bảng dữ liệu";
+            this.tabPageGrid.UseVisualStyleBackColor = true;
+            // 
+            // tabPageChart
+            // 
+            this.tabPageChart.Controls.Add(this.chart1);
+            this.tabPageChart.Location = new System.Drawing.Point(4, 25);
+            this.tabPageChart.Name = "tabPageChart";
+            this.tabPageChart.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPageChart.Size = new System.Drawing.Size(484, 222);
+            this.tabPageChart.TabIndex = 1;
+            this.tabPageChart.Text = "Biểu đồ thống kê";
+            this.tabPageChart.UseVisualStyleBackColor = true;
+            // 
+            // chart1
+            // 
+            chartArea1.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            this.chart1.Legends.Add(legend1);
+            this.chart1.Location = new System.Drawing.Point(6, 6);
+            this.chart1.Name = "chart1";
+            series1.ChartArea = "ChartArea1";
+            series1.Color = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(135)))), ((int)(((byte)(100)))));
+            series1.Legend = "Legend1";
+            series1.Name = "Giá trị";
+            this.chart1.Series.Add(series1);
+            this.chart1.Size = new System.Drawing.Size(472, 210);
+            this.chart1.TabIndex = 0;
+            this.chart1.Text = "chart1";
             // 
             // cbthang
             // 
@@ -103,7 +164,7 @@ namespace QLCHCF
             "11",
             "12"});
             this.cbthang.Location = new System.Drawing.Point(71, 75);
-            this.cbthang.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbthang.Margin = new System.Windows.Forms.Padding(4);
             this.cbthang.Name = "cbthang";
             this.cbthang.Size = new System.Drawing.Size(56, 24);
             this.cbthang.TabIndex = 2;
@@ -111,7 +172,7 @@ namespace QLCHCF
             // txtnamt
             // 
             this.txtnamt.Location = new System.Drawing.Point(191, 76);
-            this.txtnamt.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtnamt.Margin = new System.Windows.Forms.Padding(4);
             this.txtnamt.Name = "txtnamt";
             this.txtnamt.Size = new System.Drawing.Size(73, 22);
             this.txtnamt.TabIndex = 3;
@@ -139,7 +200,7 @@ namespace QLCHCF
             // btntim
             // 
             this.btntim.Location = new System.Drawing.Point(135, 96);
-            this.btntim.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btntim.Margin = new System.Windows.Forms.Padding(4);
             this.btntim.Name = "btntim";
             this.btntim.Size = new System.Drawing.Size(100, 28);
             this.btntim.TabIndex = 7;
@@ -163,9 +224,9 @@ namespace QLCHCF
             this.groupBox1.Controls.Add(this.label2);
             this.groupBox1.Controls.Add(this.label3);
             this.groupBox1.Location = new System.Drawing.Point(535, 133);
-            this.groupBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(4);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(4);
             this.groupBox1.Size = new System.Drawing.Size(280, 251);
             this.groupBox1.TabIndex = 8;
             this.groupBox1.TabStop = false;
@@ -174,7 +235,7 @@ namespace QLCHCF
             // txtnamn
             // 
             this.txtnamn.Location = new System.Drawing.Point(71, 198);
-            this.txtnamn.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtnamn.Margin = new System.Windows.Forms.Padding(4);
             this.txtnamn.Name = "txtnamn";
             this.txtnamn.Size = new System.Drawing.Size(73, 22);
             this.txtnamn.TabIndex = 13;
@@ -192,7 +253,7 @@ namespace QLCHCF
             // txtnamq
             // 
             this.txtnamq.Location = new System.Drawing.Point(191, 138);
-            this.txtnamq.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtnamq.Margin = new System.Windows.Forms.Padding(4);
             this.txtnamq.Name = "txtnamq";
             this.txtnamq.Size = new System.Drawing.Size(73, 22);
             this.txtnamq.TabIndex = 10;
@@ -206,7 +267,7 @@ namespace QLCHCF
             "3",
             "4"});
             this.cbquy.Location = new System.Drawing.Point(71, 137);
-            this.cbquy.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbquy.Margin = new System.Windows.Forms.Padding(4);
             this.cbquy.Name = "cbquy";
             this.cbquy.Size = new System.Drawing.Size(56, 24);
             this.cbquy.TabIndex = 9;
@@ -235,7 +296,7 @@ namespace QLCHCF
             // 
             this.radioButton3.AutoSize = true;
             this.radioButton3.Location = new System.Drawing.Point(20, 170);
-            this.radioButton3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.radioButton3.Margin = new System.Windows.Forms.Padding(4);
             this.radioButton3.Name = "radioButton3";
             this.radioButton3.Size = new System.Drawing.Size(143, 20);
             this.radioButton3.TabIndex = 8;
@@ -248,7 +309,7 @@ namespace QLCHCF
             // 
             this.radioButton2.AutoSize = true;
             this.radioButton2.Location = new System.Drawing.Point(20, 108);
-            this.radioButton2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.radioButton2.Margin = new System.Windows.Forms.Padding(4);
             this.radioButton2.Name = "radioButton2";
             this.radioButton2.Size = new System.Drawing.Size(139, 20);
             this.radioButton2.TabIndex = 7;
@@ -261,7 +322,7 @@ namespace QLCHCF
             // 
             this.radioButton1.AutoSize = true;
             this.radioButton1.Location = new System.Drawing.Point(20, 47);
-            this.radioButton1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.radioButton1.Margin = new System.Windows.Forms.Padding(4);
             this.radioButton1.Name = "radioButton1";
             this.radioButton1.Size = new System.Drawing.Size(150, 20);
             this.radioButton1.TabIndex = 6;
@@ -277,7 +338,7 @@ namespace QLCHCF
             "Thống kê hàng nhập",
             "Thống kê doanh thu"});
             this.comboBox1.Location = new System.Drawing.Point(260, 98);
-            this.comboBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.comboBox1.Margin = new System.Windows.Forms.Padding(4);
             this.comboBox1.Name = "comboBox1";
             this.comboBox1.Size = new System.Drawing.Size(247, 24);
             this.comboBox1.TabIndex = 9;
@@ -285,8 +346,8 @@ namespace QLCHCF
             // 
             // btntk
             // 
-            this.btntk.Location = new System.Drawing.Point(535, 400);
-            this.btntk.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btntk.Location = new System.Drawing.Point(490, 400);
+            this.btntk.Margin = new System.Windows.Forms.Padding(4);
             this.btntk.Name = "btntk";
             this.btntk.Size = new System.Drawing.Size(100, 28);
             this.btntk.TabIndex = 10;
@@ -294,10 +355,21 @@ namespace QLCHCF
             this.btntk.UseVisualStyleBackColor = true;
             this.btntk.Click += new System.EventHandler(this.btntk_Click);
             // 
+            // btnExport
+            // 
+            this.btnExport.Location = new System.Drawing.Point(600, 400);
+            this.btnExport.Margin = new System.Windows.Forms.Padding(4);
+            this.btnExport.Name = "btnExport";
+            this.btnExport.Size = new System.Drawing.Size(100, 28);
+            this.btnExport.TabIndex = 15;
+            this.btnExport.Text = "Xuất báo cáo";
+            this.btnExport.UseVisualStyleBackColor = true;
+            this.btnExport.Click += new System.EventHandler(this.btnExport_Click);
+            // 
             // btnthoat
             // 
-            this.btnthoat.Location = new System.Drawing.Point(715, 400);
-            this.btnthoat.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnthoat.Location = new System.Drawing.Point(710, 400);
+            this.btnthoat.Margin = new System.Windows.Forms.Padding(4);
             this.btnthoat.Name = "btnthoat";
             this.btnthoat.Size = new System.Drawing.Size(100, 28);
             this.btnthoat.TabIndex = 11;
@@ -309,9 +381,9 @@ namespace QLCHCF
             // 
             this.txttt.Enabled = false;
             this.txttt.Location = new System.Drawing.Point(353, 402);
-            this.txttt.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txttt.Margin = new System.Windows.Forms.Padding(4);
             this.txttt.Name = "txttt";
-            this.txttt.Size = new System.Drawing.Size(153, 22);
+            this.txttt.Size = new System.Drawing.Size(109, 22);
             this.txttt.TabIndex = 12;
             // 
             // label7
@@ -330,7 +402,7 @@ namespace QLCHCF
             this.cbtimkiem.DisplayMember = "MaSP";
             this.cbtimkiem.FormattingEnabled = true;
             this.cbtimkiem.Location = new System.Drawing.Point(16, 96);
-            this.cbtimkiem.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbtimkiem.Margin = new System.Windows.Forms.Padding(4);
             this.cbtimkiem.Name = "cbtimkiem";
             this.cbtimkiem.Size = new System.Drawing.Size(101, 24);
             this.cbtimkiem.TabIndex = 14;
@@ -364,18 +436,23 @@ namespace QLCHCF
             this.Controls.Add(this.label7);
             this.Controls.Add(this.txttt);
             this.Controls.Add(this.btnthoat);
+            this.Controls.Add(this.btnExport);
             this.Controls.Add(this.btntk);
             this.Controls.Add(this.comboBox1);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.btntim);
             this.Controls.Add(this.label1);
-            this.Controls.Add(this.dataGridView1);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Controls.Add(this.tabControl1);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "ThongKe";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "s";
             this.Load += new System.EventHandler(this.ThongKe_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.tabControl1.ResumeLayout(false);
+            this.tabPageGrid.ResumeLayout(false);
+            this.tabPageChart.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.qLSPBindingSource)).EndInit();
@@ -388,7 +465,11 @@ namespace QLCHCF
 
         #endregion
 
+        private System.Windows.Forms.TabControl tabControl1;
+        private System.Windows.Forms.TabPage tabPageGrid;
+        private System.Windows.Forms.TabPage tabPageChart;
         private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.ComboBox cbthang;
         private System.Windows.Forms.TextBox txtnamt;
@@ -407,6 +488,7 @@ namespace QLCHCF
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.ComboBox comboBox1;
         private System.Windows.Forms.Button btntk;
+        private System.Windows.Forms.Button btnExport;
         private System.Windows.Forms.Button btnthoat;
         private System.Windows.Forms.TextBox txttt;
         private System.Windows.Forms.Label label7;

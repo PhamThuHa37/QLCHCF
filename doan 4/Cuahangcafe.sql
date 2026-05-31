@@ -263,14 +263,14 @@ INSERT INTO NhaCungCap VALUES ('NCC10', N'Công ty CP Trứng gia cầm Ba Huân
 
 -- 8. Insert NguyenLieu
 INSERT INTO NguyenLieu VALUES ('NL01', N'Hạt Cà phê Robusta', 50.0, 'kg', '2027-12-31', 120000);
-INSERT INTO NguyenLieu VALUES ('NL02', N'Sữa đặc Ngôi Sao Phương Nam', 100.0, 'hộp', '2027-06-30', 18000);
-INSERT INTO NguyenLieu VALUES ('NL03', N'Sữa tươi tiệt trùng Vinamilk', 60.0, 'lít', '2026-08-15', 25000);
+INSERT INTO NguyenLieu VALUES ('NL02', N'Sữa đặc Ngôi Sao Phương Nam', 100.0, N'hộp', '2027-06-30', 18000);
+INSERT INTO NguyenLieu VALUES ('NL03', N'Sữa tươi tiệt trùng Vinamilk', 60.0, N'lít', '2026-08-15', 25000);
 INSERT INTO NguyenLieu VALUES ('NL04', N'Đường cát trắng', 30.0, 'kg', '2028-01-01', 20000);
 INSERT INTO NguyenLieu VALUES ('NL05', N'Bột Matcha Nhật Bản', 5.0, 'kg', '2027-03-20', 450000);
 INSERT INTO NguyenLieu VALUES ('NL06', N'Siro Sô-cô-la Hershey', 12.0, 'chai', '2027-09-10', 85000);
 INSERT INTO NguyenLieu VALUES ('NL07', N'Trà đen Lộc Phát', 15.0, 'kg', '2028-05-14', 150000);
 INSERT INTO NguyenLieu VALUES ('NL08', N'Chanh tươi', 10.0, 'kg', '2026-06-10', 25000);
-INSERT INTO NguyenLieu VALUES ('NL09', N'Kem béo thực vật Richs', 24.0, 'hộp', '2026-11-20', 32000);
+INSERT INTO NguyenLieu VALUES ('NL09', N'Kem béo thực vật Richs', 24.0, N'hộp', '2026-11-20', 32000);
 INSERT INTO NguyenLieu VALUES ('NL10', N'Bột ca cao nguyên chất', 8.0, 'kg', '2027-08-18', 180000);
 
 -- 9. Insert HoaDonNhap
@@ -426,3 +426,40 @@ CREATE TABLE CTBCC (
 INSERT INTO QLTK VALUES ('admin', '1234567', 1, 'NV01');
 INSERT INTO QLTK VALUES ('nv02', '1234567', 0, 'NV02');
 INSERT INTO QLTK VALUES ('nv03', '1234567', 0, 'NV03');
+GO
+
+-- 22. Stored Procedure GetBaoCaoTonKho
+CREATE PROCEDURE sp_GetBaoCaoTonKho
+    @Thang VARCHAR(2),
+    @Nam VARCHAR(4)
+AS
+BEGIN
+    SELECT 
+        nl.MaNguyenLieu AS [Mã nguyên liệu],
+        nl.TenNguyenLieu AS [Tên nguyên liệu],
+        nl.DonViTinh AS [Đơn vị tính],
+        nl.HanSuDung AS [Hạn sử dụng],
+        ISNULL(I.SoLuongNhap, 0) AS [Số lượng nhập],
+        ISNULL(U.SoLuongDung, 0) AS [Đã sử dụng],
+        (ISNULL(I.SoLuongNhap, 0) - ISNULL(U.SoLuongDung, 0)) AS [Còn lại]
+    FROM NguyenLieu nl
+    LEFT JOIN (
+        SELECT cthdn.MaNguyenLieu, SUM(cthdn.SoLuong) AS SoLuongNhap
+        FROM ChiTietHoaDonNhap cthdn
+        JOIN HoaDonNhap hdn ON cthdn.MaHoaDonNhap = hdn.MaHoaDonNhap
+        WHERE hdn.NgayNhap LIKE '%/' + @Thang + '/' + @Nam + '%'
+           OR hdn.NgayNhap LIKE '%/0' + @Thang + '/' + @Nam + '%'
+        GROUP BY cthdn.MaNguyenLieu
+    ) I ON nl.MaNguyenLieu = I.MaNguyenLieu
+    LEFT JOIN (
+        SELECT ctct.MaNguyenLieu, SUM(cthdb.SoLuong * ctct.DinhLuong) AS SoLuongDung
+        FROM ChiTietHoaDonBan cthdb
+        JOIN HoaDonBan hdb ON cthdb.MaHoaDonBan = hdb.MaHoaDonBan
+        JOIN SanPham sp ON cthdb.MaSanPham = sp.MaSanPham
+        JOIN ChiTietCongThuc ctct ON sp.MaCongThuc = ctct.MaCongThuc
+        WHERE hdb.NgayLap LIKE '%/' + @Thang + '/' + @Nam + '%'
+           OR hdb.NgayLap LIKE '%/0' + @Thang + '/' + @Nam + '%'
+        GROUP BY ctct.MaNguyenLieu
+    ) U ON nl.MaNguyenLieu = U.MaNguyenLieu;
+END;
+GO

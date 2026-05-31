@@ -41,7 +41,7 @@ namespace QLCHCF
             // btnlogin
             // 
             this.btnlogin.Location = new System.Drawing.Point(20, 158);
-            this.btnlogin.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnlogin.Margin = new System.Windows.Forms.Padding(4);
             this.btnlogin.Name = "btnlogin";
             this.btnlogin.Size = new System.Drawing.Size(100, 28);
             this.btnlogin.TabIndex = 0;
@@ -52,7 +52,7 @@ namespace QLCHCF
             // txttk
             // 
             this.txttk.Location = new System.Drawing.Point(111, 81);
-            this.txttk.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txttk.Margin = new System.Windows.Forms.Padding(4);
             this.txttk.Name = "txttk";
             this.txttk.Size = new System.Drawing.Size(219, 22);
             this.txttk.TabIndex = 1;
@@ -60,11 +60,12 @@ namespace QLCHCF
             // txtmk
             // 
             this.txtmk.Location = new System.Drawing.Point(111, 113);
-            this.txtmk.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtmk.Margin = new System.Windows.Forms.Padding(4);
             this.txtmk.Name = "txtmk";
             this.txtmk.PasswordChar = '*';
             this.txtmk.Size = new System.Drawing.Size(217, 22);
             this.txtmk.TabIndex = 2;
+            this.txtmk.TextChanged += new System.EventHandler(this.txtmk_TextChanged);
             // 
             // label1
             // 
@@ -72,7 +73,7 @@ namespace QLCHCF
             this.label1.Location = new System.Drawing.Point(16, 81);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(73, 17);
+            this.label1.Size = new System.Drawing.Size(68, 16);
             this.label1.TabIndex = 3;
             this.label1.Text = "Tài Khoản";
             // 
@@ -82,14 +83,14 @@ namespace QLCHCF
             this.label2.Location = new System.Drawing.Point(16, 113);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(68, 17);
+            this.label2.Size = new System.Drawing.Size(62, 16);
             this.label2.TabIndex = 4;
             this.label2.Text = "Mật Khẩu";
             // 
             // btnthoat
             // 
             this.btnthoat.Location = new System.Drawing.Point(229, 158);
-            this.btnthoat.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnthoat.Margin = new System.Windows.Forms.Padding(4);
             this.btnthoat.Name = "btnthoat";
             this.btnthoat.Size = new System.Drawing.Size(100, 28);
             this.btnthoat.TabIndex = 5;
@@ -120,7 +121,7 @@ namespace QLCHCF
             this.Controls.Add(this.txtmk);
             this.Controls.Add(this.txttk);
             this.Controls.Add(this.btnlogin);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Login";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Đăng nhập";

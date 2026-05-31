@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -32,81 +32,113 @@ namespace QLCHCF
 
         private void InitializeComponent()
         {
-            this.lblTitle = new Label();
-            this.lblUsername = new Label();
-            this.txtUsername = new TextBox();
-            this.lblPassword = new Label();
-            this.txtPassword = new TextBox();
-            this.lblRole = new Label();
-            this.cbRole = new ComboBox();
-            this.lblNhanVien = new Label();
-            this.cbNhanVien = new ComboBox();
-            this.btnRegister = new Button();
-            this.btnCancel = new Button();
-
+            this.lblTitle = new System.Windows.Forms.Label();
+            this.lblUsername = new System.Windows.Forms.Label();
+            this.txtUsername = new System.Windows.Forms.TextBox();
+            this.lblPassword = new System.Windows.Forms.Label();
+            this.txtPassword = new System.Windows.Forms.TextBox();
+            this.lblRole = new System.Windows.Forms.Label();
+            this.cbRole = new System.Windows.Forms.ComboBox();
+            this.lblNhanVien = new System.Windows.Forms.Label();
+            this.cbNhanVien = new System.Windows.Forms.ComboBox();
+            this.btnRegister = new System.Windows.Forms.Button();
+            this.btnCancel = new System.Windows.Forms.Button();
             this.SuspendLayout();
-
-            // Form settings
-            this.Text = "Đăng ký tài khoản hệ thống";
-            this.Size = new Size(420, 480);
-            this.StartPosition = FormStartPosition.CenterScreen;
-            this.FormBorderStyle = FormBorderStyle.FixedDialog;
-            this.MaximizeBox = false;
-
-            // Title
+            // 
+            // lblTitle
+            // 
+            this.lblTitle.Location = new System.Drawing.Point(20, 25);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(360, 45);
+            this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "ĐĂNG KÝ TÀI KHOẢN";
-            this.lblTitle.Location = new Point(20, 25);
-            this.lblTitle.Size = new Size(360, 45);
-            this.lblTitle.TextAlign = ContentAlignment.MiddleCenter;
-
-            // Username Label & TextBox
+            this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lblUsername
+            // 
+            this.lblUsername.Location = new System.Drawing.Point(40, 90);
+            this.lblUsername.Name = "lblUsername";
+            this.lblUsername.Size = new System.Drawing.Size(120, 20);
+            this.lblUsername.TabIndex = 1;
             this.lblUsername.Text = "Tên tài khoản:";
-            this.lblUsername.Location = new Point(40, 90);
-            this.lblUsername.Size = new Size(120, 20);
-
-            this.txtUsername.Location = new Point(40, 115);
-            this.txtUsername.Size = new Size(320, 25);
-
-            // Password Label & TextBox
+            // 
+            // txtUsername
+            // 
+            this.txtUsername.Location = new System.Drawing.Point(40, 115);
+            this.txtUsername.Name = "txtUsername";
+            this.txtUsername.Size = new System.Drawing.Size(320, 22);
+            this.txtUsername.TabIndex = 2;
+            // 
+            // lblPassword
+            // 
+            this.lblPassword.Location = new System.Drawing.Point(40, 155);
+            this.lblPassword.Name = "lblPassword";
+            this.lblPassword.Size = new System.Drawing.Size(120, 20);
+            this.lblPassword.TabIndex = 3;
             this.lblPassword.Text = "Mật khẩu:";
-            this.lblPassword.Location = new Point(40, 155);
-            this.lblPassword.Size = new Size(120, 20);
-
-            this.txtPassword.Location = new Point(40, 180);
-            this.txtPassword.Size = new Size(320, 25);
+            // 
+            // txtPassword
+            // 
+            this.txtPassword.Location = new System.Drawing.Point(40, 180);
+            this.txtPassword.Name = "txtPassword";
             this.txtPassword.PasswordChar = '*';
-
-            // Role Label & ComboBox
+            this.txtPassword.Size = new System.Drawing.Size(320, 22);
+            this.txtPassword.TabIndex = 4;
+            this.txtPassword.TextChanged += new System.EventHandler(this.txtPassword_TextChanged);
+            // 
+            // lblRole
+            // 
+            this.lblRole.Location = new System.Drawing.Point(40, 220);
+            this.lblRole.Name = "lblRole";
+            this.lblRole.Size = new System.Drawing.Size(150, 20);
+            this.lblRole.TabIndex = 5;
             this.lblRole.Text = "Vai trò người dùng:";
-            this.lblRole.Location = new Point(40, 220);
-            this.lblRole.Size = new Size(150, 20);
-
-            this.cbRole.Location = new Point(40, 245);
-            this.cbRole.Size = new Size(320, 25);
-            this.cbRole.DropDownStyle = ComboBoxStyle.DropDownList;
-
-            // NhanVien Label & ComboBox
+            // 
+            // cbRole
+            // 
+            this.cbRole.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbRole.Location = new System.Drawing.Point(40, 245);
+            this.cbRole.Name = "cbRole";
+            this.cbRole.Size = new System.Drawing.Size(320, 24);
+            this.cbRole.TabIndex = 6;
+            // 
+            // lblNhanVien
+            // 
+            this.lblNhanVien.Location = new System.Drawing.Point(40, 285);
+            this.lblNhanVien.Name = "lblNhanVien";
+            this.lblNhanVien.Size = new System.Drawing.Size(150, 20);
+            this.lblNhanVien.TabIndex = 7;
             this.lblNhanVien.Text = "Liên kết nhân viên:";
-            this.lblNhanVien.Location = new Point(40, 285);
-            this.lblNhanVien.Size = new Size(150, 20);
-
-            this.cbNhanVien.Location = new Point(40, 310);
-            this.cbNhanVien.Size = new Size(320, 25);
-            this.cbNhanVien.DropDownStyle = ComboBoxStyle.DropDownList;
-
-            // Register Button
+            // 
+            // cbNhanVien
+            // 
+            this.cbNhanVien.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbNhanVien.Location = new System.Drawing.Point(40, 310);
+            this.cbNhanVien.Name = "cbNhanVien";
+            this.cbNhanVien.Size = new System.Drawing.Size(320, 24);
+            this.cbNhanVien.TabIndex = 8;
+            // 
+            // btnRegister
+            // 
+            this.btnRegister.Location = new System.Drawing.Point(40, 370);
+            this.btnRegister.Name = "btnRegister";
+            this.btnRegister.Size = new System.Drawing.Size(145, 38);
+            this.btnRegister.TabIndex = 9;
             this.btnRegister.Text = "Đăng Ký";
-            this.btnRegister.Location = new Point(40, 370);
-            this.btnRegister.Size = new Size(145, 38);
-            this.btnRegister.Click += new EventHandler(this.btnRegister_Click);
-
-            // Cancel Button
+            this.btnRegister.Click += new System.EventHandler(this.btnRegister_Click);
+            // 
+            // btnCancel
+            // 
+            this.btnCancel.Location = new System.Drawing.Point(215, 370);
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(145, 38);
+            this.btnCancel.TabIndex = 10;
             this.btnCancel.Text = "Quay Lại";
-            this.btnCancel.Location = new Point(215, 370);
-            this.btnCancel.Size = new Size(145, 38);
-            this.btnCancel.Click += new EventHandler(this.btnCancel_Click);
-
-            // Add Controls
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
+            // 
+            // RegisterForm
+            // 
+            this.ClientSize = new System.Drawing.Size(402, 433);
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.lblUsername);
             this.Controls.Add(this.txtUsername);
@@ -118,8 +150,14 @@ namespace QLCHCF
             this.Controls.Add(this.cbNhanVien);
             this.Controls.Add(this.btnRegister);
             this.Controls.Add(this.btnCancel);
-
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.Name = "RegisterForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Đăng ký tài khoản hệ thống";
             this.ResumeLayout(false);
+            this.PerformLayout();
+
         }
 
         private void ApplyAesthetic()
@@ -198,10 +236,9 @@ namespace QLCHCF
             dt.Columns.Add("Text", typeof(string));
             dt.Columns.Add("Value", typeof(int));
 
-            dt.Rows.Add("Quản trị viên (Admin)", 1);
-            dt.Rows.Add("Nhân viên Pha chế (Barista)", 2);
-            dt.Rows.Add("Nhân viên Thu ngân (Cashier)", 3);
-            dt.Rows.Add("Nhân viên Kho (Warehouse)", 4);
+            dt.Rows.Add("Quản lý (Admin)", 1);
+            dt.Rows.Add("Nhân viên bán hàng", 3);
+            dt.Rows.Add("Nhân viên Kho", 4);
 
             cbRole.DataSource = dt;
             cbRole.DisplayMember = "Text";
@@ -246,12 +283,12 @@ namespace QLCHCF
                         }
                     }
 
-                    // Thêm tài khoản mới
+                    // Thêm tài khoản mới với mật khẩu băm bảo mật
                     string insertSql = "INSERT INTO QLTK (TK, MK, VT, MaNV) VALUES (@tk, @mk, @vt, @manv)";
                     using (SqlCommand insertCmd = new SqlCommand(insertSql, conn))
                     {
                         insertCmd.Parameters.AddWithValue("@tk", tk);
-                        insertCmd.Parameters.AddWithValue("@mk", mk);
+                        insertCmd.Parameters.AddWithValue("@mk", PasswordHasher.HashPassword(mk));
                         insertCmd.Parameters.AddWithValue("@vt", vt);
                         insertCmd.Parameters.AddWithValue("@manv", maNV);
                         insertCmd.ExecuteNonQuery();
@@ -270,6 +307,11 @@ namespace QLCHCF
         private void btnCancel_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void txtPassword_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿
+
 namespace QLCHCF
 {
     partial class QLTK
@@ -31,6 +31,7 @@ namespace QLCHCF
         {
             this.components = new System.ComponentModel.Container();
             this.btntao = new System.Windows.Forms.Button();
+            this.btnLuu = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.btnrs = new System.Windows.Forms.Button();
             this.QNV = new System.Windows.Forms.RadioButton();
@@ -84,6 +85,7 @@ namespace QLCHCF
             this.groupBox1.Controls.Add(this.btnsua);
             this.groupBox1.Controls.Add(this.btntao);
             this.groupBox1.Controls.Add(this.btnxoa);
+            this.groupBox1.Controls.Add(this.btnLuu);
             this.groupBox1.Location = new System.Drawing.Point(12, 19);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(200, 323);
@@ -193,6 +195,16 @@ namespace QLCHCF
             this.btnxoa.UseVisualStyleBackColor = true;
             this.btnxoa.Click += new System.EventHandler(this.btnxoa_Click);
             // 
+            // btnLuu
+            // 
+            this.btnLuu.Location = new System.Drawing.Point(0, 260);
+            this.btnLuu.Name = "btnLuu";
+            this.btnLuu.Size = new System.Drawing.Size(194, 28);
+            this.btnLuu.TabIndex = 19;
+            this.btnLuu.Text = "Lưu";
+            this.btnLuu.UseVisualStyleBackColor = true;
+            this.btnLuu.Click += new System.EventHandler(this.btnLuu_Click);
+            // 
             // btntim
             // 
             this.btntim.Location = new System.Drawing.Point(369, 70);
@@ -287,6 +299,7 @@ namespace QLCHCF
         #endregion
 
         private System.Windows.Forms.Button btntao;
+        private System.Windows.Forms.Button btnLuu;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;

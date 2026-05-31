@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -141,26 +141,70 @@ namespace QLCHCF
                     using (SqlConnection sqlcon = new SqlConnection(strcon))
                     {
                         sqlcon.Open();
-                        string qr = "select count(*) from QLTK where TK=@tk and MK=@mk";
+                        string qr = "select MK, VT, MaNV from QLTK where TK=@tk";
                         using (SqlCommand command = new SqlCommand(qr, sqlcon))
                         {
                             command.Parameters.AddWithValue("@tk", username);
-                            command.Parameters.AddWithValue("@mk", password);
-                            int count = (int)command.ExecuteScalar();
-
-                            if (count > 0)
+                            using (SqlDataReader reader = command.ExecuteReader())
                             {
-                                getUSER(username);
-                                tk = username;
-                                mk = password;
+                                if (reader.Read())
+                                {
+                                    string storedHash = reader["MK"]?.ToString() ?? "";
+                                    int userRole = Convert.ToInt32(reader["VT"]);
+                                    string userMaNV = reader["MaNV"]?.ToString() ?? "";
 
-                                hethong ht = new hethong();
-                                ht.Show();
-                                this.Hide();
-                            }
-                            else
-                            {
-                                MessageBox.Show("Tài khoản hoặc mật khẩu không chính xác!", "Đăng nhập thất bại", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                    bool isPasswordValid = false;
+                                    bool shouldMigrate = false;
+
+                                    if (PasswordHasher.VerifyPassword(password, storedHash))
+                                    {
+                                        isPasswordValid = true;
+                                    }
+                                    else if (storedHash == password) // Legacy unhashed password
+                                    {
+                                        isPasswordValid = true;
+                                        shouldMigrate = true;
+                                    }
+
+                                    if (isPasswordValid)
+                                    {
+                                        pq = userRole;
+                                        nv = userMaNV;
+                                        tk = username;
+                                        mk = password;
+
+                                        reader.Close();
+
+                                        // Auto-migrate legacy unhashed password to PBKDF2
+                                        if (shouldMigrate)
+                                        {
+                                            try
+                                            {
+                                                string newHash = PasswordHasher.HashPassword(password);
+                                                string updateSql = "update QLTK set MK=@newHash where TK=@tk";
+                                                using (SqlCommand updateCmd = new SqlCommand(updateSql, sqlcon))
+                                                {
+                                                    updateCmd.Parameters.AddWithValue("@newHash", newHash);
+                                                    updateCmd.Parameters.AddWithValue("@tk", username);
+                                                    updateCmd.ExecuteNonQuery();
+                                                }
+                                            }
+                                            catch { /* Silently fallback if update fails */ }
+                                        }
+
+                                        hethong ht = new hethong();
+                                        ht.Show();
+                                        this.Hide();
+                                    }
+                                    else
+                                    {
+                                        MessageBox.Show("Tài khoản hoặc mật khẩu không chính xác!", "Đăng nhập thất bại", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                    }
+                                }
+                                else
+                                {
+                                    MessageBox.Show("Tài khoản hoặc mật khẩu không chính xác!", "Đăng nhập thất bại", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                }
                             }
                         }
                     }
@@ -178,6 +222,11 @@ namespace QLCHCF
         }
 
         private void Login_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtmk_TextChanged(object sender, EventArgs e)
         {
 
         }
